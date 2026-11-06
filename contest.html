@@ -854,9 +854,25 @@
     { id:"test",        school:"테스트", group:"",        name:"테스트", test:true }
   ];
   function schoolName(id){ var s = SCHOOLS.filter(function(k){ return k.id === id; })[0]; return s ? s.name : ""; }
+  // 기기마다 시계가 다를 수 있어서, 서버(HTTP Date 헤더) 시각과의 차이를 재서 보정한 '공통 시각'을 씀
+  var clockSkew = 0;
+  function now(){ return Date.now() + clockSkew; }
+  function syncClock(){
+    try {
+      var t0 = Date.now();
+      fetch(location.pathname + "?_=" + t0, { method:"HEAD", cache:"no-store" }).then(function(r){
+        var t1 = Date.now(), h = r.headers.get("Date"), sv = h ? Date.parse(h) : NaN;
+        if (isNaN(sv)) return;
+        // Date 헤더는 초 단위로 내림되므로 +500ms, 왕복 시간의 절반만큼 보정
+        clockSkew = (sv + 500) - (t0 + t1) / 2;
+      }).catch(function(){});
+    } catch(e){}
+  }
+  syncClock();
+  setInterval(syncClock, 5 * 60 * 1000);
   // openAt이 있으면 그 시각이 되어야 입장 가능 (그 전에는 대기). 없으면 열자마자 입장
-  function isWaiting(c){ return !!(c && c.open && c.openAt && Date.now() < c.openAt); }
-  function isOpen(c){ return !!(c && c.open && !isWaiting(c) && !(c.closeAt && Date.now() >= c.closeAt)); }
+  function isWaiting(c){ return !!(c && c.open && c.openAt && now() < c.openAt); }
+  function isOpen(c){ return !!(c && c.open && !isWaiting(c) && !(c.closeAt && now() >= c.closeAt)); }
   function fmtLeft(ms){ var s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 
   var Store = (function(){
@@ -1131,7 +1147,7 @@
 
   // 둥근 시계: 열리기까지(분홍) / 대회 남은 시간(보라, 마지막 1분은 빨강)이 고리로 줄어듦
   function renderClock(c){
-    var box = $("lobby-clock"), now = Date.now(), wait = isWaiting(c), live = isOpen(c) && c.closeAt;
+    var box = $("lobby-clock"), now = now(), wait = isWaiting(c), live = isOpen(c) && c.closeAt;
     box.hidden = !(wait || live);
     if (box.hidden) return;
     var left = wait ? c.openAt - now : c.closeAt - now;
@@ -1223,7 +1239,7 @@
     var c = Store.getContest();
     var phase = isWaiting(c) ? "wait" : isOpen(c) ? "live" : "off";
     if (phase !== lastPhase){
-      if (lastPhase === "live" && phase === "off" && c && c.open && c.closeAt && Date.now() >= c.closeAt){
+      if (lastPhase === "live" && phase === "off" && c && c.open && c.closeAt && now() >= c.closeAt){
         // 모든 학생 화면에 시간 종료 알림 (치던 판은 끝까지 치면 기록됨)
         // 치던 판은 그 자리에서 멈춤 (이번 판은 기록되지 않음)
         var playing = !elGame.hidden && !resultPopup.classList.contains("show");
@@ -1244,8 +1260,8 @@
       Store.tick();
     } else if (!elLobby.hidden && (phase === "wait" || (phase === "live" && c.closeAt))) renderLobby();
     var left = $("game-left");
-    left.textContent = (!elGame.hidden && phase === "live" && c.closeAt) ? "남은 시간 " + fmtLeft(c.closeAt - Date.now()) : "";
-    left.classList.toggle("urgent", !!(phase === "live" && c.closeAt && c.closeAt - Date.now() < 60000));
+    left.textContent = (!elGame.hidden && phase === "live" && c.closeAt) ? "남은 시간 " + fmtLeft(c.closeAt - now()) : "";
+    left.classList.toggle("urgent", !!(phase === "live" && c.closeAt && c.closeAt - now() < 60000));
   }, 1000);
   $("btn-hall").addEventListener("click", function(){ show(elHall); });
   $("btn-hall-back").addEventListener("click", function(){ show(elLobby); });
@@ -1427,7 +1443,7 @@
     var prevBest = ranking().filter(function(r){ return r.name === playerName; })[0];
     lastSavedAt = Date.now();
     var rec = { contestId:runContestId, name:playerName, timeMs:timeMs, accuracy:acc, cpm:cpm, at:lastSavedAt };
-    var late = !!(c && c.closeAt && Date.now() >= c.closeAt); // 마감 뒤에 끝난 판은 기록하지 않음
+    var late = !!(c && c.closeAt && now() >= c.closeAt); // 마감 뒤에 끝난 판은 기록하지 않음
     var contestChanged = !c || c.id !== runContestId || late;
     if (!contestChanged){
       Store.addRecord(rec).catch(function(err){
@@ -1615,10 +1631,10 @@
     if (opening && atH){
       var d = new Date();
       d.setHours(+atH, +$("t-at-m").value, 0, 0);
-      if (d.getTime() <= Date.now()){ alert("이미 지난 시각이에요. 시작 시각을 다시 골라 주세요."); return; }
+      if (d.getTime() <= now()){ alert("이미 지난 시각이에요. 시작 시각을 다시 골라 주세요."); return; }
       openAt = d.getTime();
     }
-    var startAt = openAt || Date.now();
+    var startAt = openAt || now();
     Store.setOpen(opening, opening && mins ? startAt + mins * 60000 : null, openAt, startAt).catch(function(){ alert("바꾸지 못했어요. 다시 로그인해 주세요."); });
   });
   $("t-reset-all").addEventListener("click", function(){
