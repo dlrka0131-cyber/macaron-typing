@@ -631,7 +631,7 @@
       </div>
 
       <div class="t-sec" id="t-sec-new">
-      <div class="t-sec-title"><i class="fa-solid fa-circle-plus"></i> 새 대회 만들기</div>
+      <div class="t-sec-title"><i class="fa-solid fa-circle-plus"></i> <span id="t-new-title">새 대회 만들기</span></div>
       <div class="t-label" style="margin-top:0">대회 종류</div>
       <div class="stage-checks" id="t-types"></div>
       <div class="t-label">단계 (여러 개 고를 수 있어요)</div>
@@ -644,6 +644,12 @@
       </div>
       <div class="t-note">새 대회는 <b>입장 닫힘</b> 상태로 만들어져요. 위의 <b>대회 열기</b>를 눌러야 학생들이 들어올 수 있어요.<br>새 대회를 열면 지금 대회는 사라지고 모든 학생이 위 미리보기 그대로 같은 순서로 쳐요.</div>
       </div>
+
+      <details class="t-more">
+        <summary>학교별 초기화 (지금 고른 학교만)</summary>
+        <div class="t-row"><button class="t-btn danger" id="t-reset-school-btn"><i class="fa-solid fa-triangle-exclamation"></i><span id="t-reset-school"> 이 학교만 초기화</span></button></div>
+        <div class="t-note">위에서 고른 학교의 대회와 명예의 전당만 지워요. 다른 학교는 그대로예요. 되돌릴 수 없어요.</div>
+      </details>
 
       <details class="t-more">
         <summary>전체 초기화 (모든 학교)</summary>
@@ -954,7 +960,10 @@
       addHall: function(entry){ return save(function(x){ x.hall.push(entry); }); },
       undoHall: function(){ return save(function(x){ x.hall.pop(); }); },
       clearRecords: function(){ return save(function(x){ if (x.contest) x.contest.id = "c" + Date.now(); }); },
-      setOpen: function(open, closeAt, openAt, startedAt){ return save(function(x){ if (x.contest){ x.contest.open = open; x.contest.closeAt = closeAt || null; x.contest.openAt = openAt || null; x.contest.startedAt = startedAt || null; } }); },
+      // durMin: 대회 시간(분). 열 때 저장해 두면 마감한 뒤에도 순위표에 대회 시간을 보여 줄 수 있음 (0 = 자동 마감 없음)
+      setOpen: function(open, closeAt, openAt, startedAt, durMin){ return save(function(x){ if (x.contest){ x.contest.open = open; x.contest.closeAt = closeAt || null; x.contest.openAt = openAt || null; x.contest.startedAt = startedAt || null; if (durMin !== undefined) x.contest.durMin = durMin; } }); },
+      // 이 학교(학년군) 하나만 대회·명예의 전당 비움
+      resetSchool: function(){ return save(function(x){ x.contest = null; x.hall = []; }); },
       // 모든 학교의 대회·명예의 전당을 비움 (학생 기록 문서는 남지만 어느 대회와도 이어지지 않음)
       resetAll: function(){
         var out = { schools:{} };
@@ -995,6 +1004,17 @@
     return "한글 " + t.label + " " + ids.join("·") + "단계";
   }
   function countText(c){ return TYPES[contestType(c)].unit + " " + c.words.length + "개"; }
+  function fmtMin(m){ return m >= 60 && m % 60 === 0 ? (m / 60) + "시간" : m + "분"; }
+  // 대회 시간 표시: 저장된 durMin 우선, 없으면(예전 대회) 시작~마감 시각 차이로 계산
+  function durText(c){
+    if (!c) return "";
+    var m = c.durMin;
+    if (m === undefined || m === null){
+      if (c.closeAt && (c.startedAt || c.openAt)) m = Math.round((c.closeAt - (c.startedAt || c.openAt)) / 60000);
+      else return "";
+    }
+    return m ? "⏱ 대회 시간 " + fmtMin(m) : "⏱ 시간 제한 없음";
+  }
   function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
 
   // ---- 요소 ----
@@ -1165,7 +1185,7 @@
   function renderBoard(){
     var c = Store.getContest();
     $("board-cname").textContent = c ? c.name : "";
-    $("board-cinfo").textContent = c ? stageText(c) + " · " + countText(c) + " · 참가 " + ranking().length + "명" : "";
+    $("board-cinfo").textContent = c ? stageText(c) + " · " + countText(c) + (durText(c) ? " · " + durText(c) : "") + " · 참가 " + ranking().length + "명" : "";
     $("board-rank").innerHTML = rankRows(ranking(), 30, true);
   }
   Store.subscribe(function(){
@@ -1488,7 +1508,9 @@
       : schoolName(Store.school()) + "에는 열린 대회가 없어요. 아래에서 새 대회를 만들어 주세요.";
     renderSchoolTabs($("t-schools"));
     $("t-cur-actions").hidden = !c;
-    $("t-sec-new").hidden = !!c; // 대회가 있으면 지금 대회만, 없을 때만 새 대회 만들기
+    // 새 대회 만들기는 항상 보임 (명예의 전당에 올린 뒤 바로 새 대회를 열 수 있게). 지금 대회가 있으면 새로 열 때 대체됨
+    $("t-new-title").textContent = c ? "새 대회 만들기 (지금 대회를 대체해요)" : "새 대회 만들기";
+    $("t-reset-school").textContent = " " + (schoolName(Store.school()) || "이 학교") + "만 초기화 (대회·명예의 전당)";
     var tg = $("t-toggle");
     if (c){
       var live = isOpen(c) || isWaiting(c);
@@ -1619,12 +1641,19 @@
       openAt = d.getTime();
     }
     var startAt = openAt || Date.now();
-    Store.setOpen(opening, opening && mins ? startAt + mins * 60000 : null, openAt, startAt).catch(function(){ alert("바꾸지 못했어요. 다시 로그인해 주세요."); });
+    Store.setOpen(opening, opening && mins ? startAt + mins * 60000 : null, openAt, startAt, opening ? mins : undefined).catch(function(){ alert("바꾸지 못했어요. 다시 로그인해 주세요."); });
   });
   $("t-reset-all").addEventListener("click", function(){
     if (!confirm("모든 학교(테스트 포함)의 대회와 명예의 전당을 전부 지울까요?\n되돌릴 수 없어요.")) return;
     if (!confirm("정말 전부 지울게요. 마지막 확인이에요!")) return;
     Store.resetAll().then(function(){ renderTeacher(); alert("모든 대회 정보를 초기화했어요."); })
+      .catch(function(){ alert("초기화하지 못했어요. 다시 로그인해 주세요."); });
+  });
+  $("t-reset-school-btn").addEventListener("click", function(){
+    var nm = schoolName(Store.school());
+    if (!nm) return;
+    if (!confirm("'" + nm + "'의 대회와 명예의 전당을 전부 지울까요?\n다른 학교는 그대로예요. 되돌릴 수 없어요.")) return;
+    Store.resetSchool().then(function(){ renderTeacher(); alert(nm + "를 초기화했어요."); })
       .catch(function(){ alert("초기화하지 못했어요. 다시 로그인해 주세요."); });
   });
   $("t-delete").addEventListener("click", function(){
