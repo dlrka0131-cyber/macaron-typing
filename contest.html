@@ -367,6 +367,20 @@
   .t-more{ margin-top:14px; border-top:2px dashed #e8dccf; padding-top:10px; }
   .t-more summary{ cursor:pointer; font-weight:bold; color:#8d6e4b; font-size:14px; padding:4px 0; }
   .t-more .t-btn{ font-size:14px; padding:10px 12px; }
+  .t-num{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:#7b61ff; color:#fff; font-size:14px; flex:none; }
+  .t-step{ font-weight:bold; color:#8d6e4b; font-size:14px; margin:14px 0 6px; display:flex; align-items:center; gap:6px; }
+  .t-step b{ color:#7b61ff; font-size:16px; }
+  .t-step small{ color:#a99a8c; font-weight:normal; }
+  .t-mini{ margin-left:auto; border:2px solid #dcd6ff; background:#fff; color:#7b61ff; border-radius:12px; padding:3px 10px; font-weight:bold; font-size:13px; cursor:pointer; font-family:'Pretendard', sans-serif; }
+  .t-new > summary{ list-style:none; cursor:pointer; margin-bottom:0; }
+  .t-new > summary::-webkit-details-marker{ display:none; }
+  .t-new[open] > summary{ margin-bottom:4px; }
+  .t-caret{ margin-left:auto; color:#b0a3d6; transition:transform .2s; }
+  .t-new[open] .t-caret{ transform:rotate(180deg); }
+  .t-wide{ width:100%; justify-content:center; }
+  .t-sec .t-grid{ margin-top:0; }
+  .board-clock{ margin:10px auto 0; }
+  .board-clock .c-digits{ font-size:68px; }
   @media (max-width:520px){ .t-grid{ grid-template-columns:1fr; } }
   .t-close{ position:absolute; top:22px; right:22px; background:none; border:none; font-size:24px; color:#a99a8c; cursor:pointer; }
 
@@ -517,6 +531,7 @@
       <div class="cname" id="board-cname"></div>
       <div class="cinfo" id="board-cinfo"></div>
     </div>
+    <div class="clock board-clock" id="board-clock" hidden></div>
   </div>
   <div class="board">
     <div class="rank-list" id="board-rank"></div>
@@ -572,50 +587,19 @@
 
     <div id="t-panel" hidden>
       <div class="t-sec">
-        <div class="t-sec-title"><i class="fa-solid fa-school"></i> 학교
+        <div class="t-sec-title"><span class="t-num">1</span> 학교 고르기
           <button type="button" class="t-test-btn" id="t-test" data-school="test">테스트</button>
         </div>
         <div class="t-school-grid" id="t-schools"></div>
       </div>
 
-      <div class="t-sec">
-        <div class="t-sec-title"><i class="fa-solid fa-flag-checkered"></i> 지금 대회</div>
+      <div class="t-sec" id="t-sec-cur">
+        <div class="t-sec-title"><span class="t-num">2</span> 지금 대회</div>
         <div class="t-current" id="t-current"></div>
         <div id="t-cur-actions">
-          <div class="t-grid">
-            <label class="t-field"><span>시작 시각</span>
-              <div style="display:flex; gap:6px">
-                <select class="t-input" id="t-at-h">
-                  <option value="">지금 바로</option>
-                  <option value="13">오후 1시</option>
-                  <option value="14">오후 2시</option>
-                  <option value="15">오후 3시</option>
-                  <option value="16">오후 4시</option>
-                </select>
-                <select class="t-input" id="t-at-m" disabled>
-                  <option value="0">00분</option><option value="5">05분</option><option value="10">10분</option><option value="15">15분</option>
-                  <option value="20">20분</option><option value="25">25분</option><option value="30">30분</option><option value="35">35분</option>
-                  <option value="40">40분</option><option value="45">45분</option><option value="50">50분</option><option value="55">55분</option>
-                </select>
-              </div>
-              <small>"지금 바로"를 고르면 열기를 누르는 순간 시작해요</small>
-            </label>
-            <label class="t-field"><span>대회 시간</span>
-              <select class="t-input" id="t-dur">
-                <option value="3">3분</option>
-                <option value="5" selected>5분</option>
-                <option value="10">10분</option>
-                <option value="30">30분</option>
-                <option value="60">1시간</option>
-                <option value="0">자동 마감 안 함</option>
-              </select>
-              <small>시작부터 이 시간이 지나면 마감</small>
-            </label>
-          </div>
           <div class="t-row"><button class="t-btn go" id="t-toggle"></button></div>
-
           <details class="t-more">
-            <summary>대회 마무리 · 정리</summary>
+            <summary>대회가 끝나면 · 명예의 전당 / 정리</summary>
             <div class="t-row">
               <button class="t-btn primary" id="t-hall"><i class="fa-solid fa-crown"></i> 우승자를 명예의 전당에 올리기</button>
               <button class="t-btn plain" id="t-hall-undo"><i class="fa-solid fa-rotate-left"></i> 마지막 등록 취소</button>
@@ -624,37 +608,60 @@
               <button class="t-btn danger" id="t-reset"><i class="fa-solid fa-eraser"></i> 순위표만 초기화</button>
               <button class="t-btn danger" id="t-delete"><i class="fa-solid fa-trash-can"></i> 대회 삭제</button>
             </div>
-            <div class="t-note">명예의 전당에 올린 뒤 <b>새 대회</b>를 열면, 올라간 금·은·동 친구는 그 대회에서만 메달 순위에서 쉬어가요. (기록은 남아요)</div>
-            <div class="t-note">순위표만 초기화: 같은 낱말로 처음부터 다시 겨룰 때 써요. (예: 같은 학교 다른 반)<br>대회 삭제: 대회가 없어지고 학생 화면은 '대회 준비 중'으로 돌아가요.</div>
+            <div class="t-note">명예의 전당에 올린 뒤 <b>새 대회</b>를 열면, 올라간 금·은·동 친구는 그 대회에서만 메달 순위에서 쉬어가요.<br>순위표만 초기화: 같은 낱말로 처음부터 다시 겨룰 때 (예: 같은 학교 다른 반)</div>
           </details>
         </div>
       </div>
 
-      <div class="t-sec" id="t-sec-new">
-      <div class="t-sec-title"><i class="fa-solid fa-circle-plus"></i> <span id="t-new-title">새 대회 만들기</span></div>
-      <div class="t-label" style="margin-top:0">대회 종류</div>
-      <div class="stage-checks" id="t-types"></div>
-      <div class="t-label">단계 (여러 개 고를 수 있어요)</div>
-      <div class="stage-checks" id="t-stages"></div>
-      <div class="t-label" id="t-preview-label">대회 낱말 20개 미리보기</div>
-      <div class="word-chips" id="t-words"></div>
-      <div class="t-row">
-        <button class="t-btn plain" id="t-shuffle"><i class="fa-solid fa-shuffle"></i> 낱말 다시 섞기</button>
-        <button class="t-btn primary" id="t-open"><i class="fa-solid fa-flag"></i> 이 낱말로 새 대회 열기</button>
-      </div>
-      <div class="t-note">새 대회는 <b>입장 닫힘</b> 상태로 만들어져요. 위의 <b>대회 열기</b>를 눌러야 학생들이 들어올 수 있어요.<br>새 대회를 열면 지금 대회는 사라지고 모든 학생이 위 미리보기 그대로 같은 순서로 쳐요.</div>
-      </div>
-
-      <details class="t-more">
-        <summary>학교별 초기화 (지금 고른 학교만)</summary>
-        <div class="t-row"><button class="t-btn danger" id="t-reset-school-btn"><i class="fa-solid fa-triangle-exclamation"></i><span id="t-reset-school"> 이 학교만 초기화</span></button></div>
-        <div class="t-note">위에서 고른 학교의 대회와 명예의 전당만 지워요. 다른 학교는 그대로예요. 되돌릴 수 없어요.</div>
+      <details class="t-sec t-new" id="t-sec-new">
+        <summary class="t-sec-title"><span class="t-num">3</span> <span id="t-new-title">새 대회 열기</span><i class="fa-solid fa-chevron-down t-caret"></i></summary>
+        <div class="t-step"><b>①</b> 대회 종류</div>
+        <div class="stage-checks" id="t-types"></div>
+        <div class="t-step"><b>②</b> 단계 <small>(여러 개 고를 수 있어요)</small></div>
+        <div class="stage-checks" id="t-stages"></div>
+        <div class="t-step"><b>③</b> <span id="t-preview-label">낱말 20개 확인</span>
+          <button class="t-mini" id="t-shuffle" type="button"><i class="fa-solid fa-shuffle"></i> 다시 섞기</button></div>
+        <div class="word-chips" id="t-words"></div>
+        <div class="t-step"><b>④</b> 시간</div>
+        <div class="t-grid">
+          <label class="t-field"><span>시작 시각</span>
+            <div style="display:flex; gap:6px">
+              <select class="t-input" id="t-at-h">
+                <option value="">지금 바로</option>
+                <option value="13">오후 1시</option>
+                <option value="14">오후 2시</option>
+                <option value="15">오후 3시</option>
+                <option value="16">오후 4시</option>
+              </select>
+              <select class="t-input" id="t-at-m" disabled>
+                <option value="0">00분</option><option value="5">05분</option><option value="10">10분</option><option value="15">15분</option>
+                <option value="20">20분</option><option value="25">25분</option><option value="30">30분</option><option value="35">35분</option>
+                <option value="40">40분</option><option value="45">45분</option><option value="50">50분</option><option value="55">55분</option>
+              </select>
+            </div>
+          </label>
+          <label class="t-field"><span>대회 시간</span>
+            <select class="t-input" id="t-dur">
+              <option value="3">3분</option>
+              <option value="5" selected>5분</option>
+              <option value="10">10분</option>
+              <option value="30">30분</option>
+              <option value="60">1시간</option>
+              <option value="0">자동 마감 안 함</option>
+            </select>
+          </label>
+        </div>
+        <div class="t-row"><button class="t-btn go t-wide" id="t-open"><i class="fa-solid fa-flag"></i> 이대로 대회 열기</button></div>
+        <div class="t-note">누르면 바로 학생들이 들어올 수 있어요. (시작 시각을 정했다면 그 시각에 열려요)<br>지금 대회가 있으면 새 대회로 바뀌어요.</div>
       </details>
 
       <details class="t-more">
-        <summary>전체 초기화 (모든 학교)</summary>
-        <div class="t-row"><button class="t-btn danger" id="t-reset-all"><i class="fa-solid fa-triangle-exclamation"></i> 모든 학교의 대회·명예의 전당 전부 지우기</button></div>
-        <div class="t-note">1~2학년·3~6학년 칸과 테스트까지 모든 대회가 사라져요. 되돌릴 수 없어요.</div>
+        <summary>초기화 (되돌릴 수 없어요)</summary>
+        <div class="t-row">
+          <button class="t-btn danger" id="t-reset-school-btn"><i class="fa-solid fa-triangle-exclamation"></i><span id="t-reset-school"> 이 학교만 초기화</span></button>
+          <button class="t-btn danger" id="t-reset-all"><i class="fa-solid fa-triangle-exclamation"></i> 모든 학교 전부 지우기</button>
+        </div>
+        <div class="t-note">이 학교만: 고른 학교의 대회와 명예의 전당만 지워요.<br>모든 학교: 테스트까지 모든 대회·명예의 전당이 사라져요.</div>
       </details>
     </div>
   </div>
@@ -1150,10 +1157,18 @@
   }
 
   // 둥근 시계: 열리기까지(분홍) / 대회 남은 시간(보라, 마지막 1분은 빨강)이 고리로 줄어듦
-  function renderClock(c){
-    var box = $("lobby-clock"), now = Date.now(), wait = isWaiting(c), live = isOpen(c) && c.closeAt;
-    box.hidden = !(wait || live);
+  // box: 시계 칸 (기본은 대기실), showEnded: 시간이 끝났을 때 '대회 끝!'을 보여 줄지 (순위표 화면용)
+  function renderClock(c, box, showEnded){
+    box = box || $("lobby-clock");
+    var now = Date.now(), wait = isWaiting(c), live = isOpen(c) && c.closeAt;
+    var ended = showEnded && c && c.open && c.closeAt && now >= c.closeAt;
+    box.hidden = !(wait || live || ended);
     if (box.hidden) return;
+    if (ended){
+      box.classList.remove("urgent");
+      box.innerHTML = '<div class="c-label">⏰ 대회 시간</div><div class="c-digits" style="color:#e8334f">끝!</div>';
+      return;
+    }
     var left = wait ? c.openAt - now : c.closeAt - now;
     var total = wait ? 60000 : c.closeAt - (c.startedAt || c.openAt || c.closeAt - 5 * 60000);
     var frac = Math.max(0, Math.min(1, left / total));
@@ -1187,6 +1202,7 @@
     $("board-cname").textContent = c ? c.name : "";
     $("board-cinfo").textContent = c ? stageText(c) + " · " + countText(c) + (durText(c) ? " · " + durText(c) : "") + " · 참가 " + ranking().length + "명" : "";
     $("board-rank").innerHTML = rankRows(ranking(), 30, true);
+    renderClock(c, $("board-clock"), true);
   }
   Store.subscribe(function(){
     if (teacherPopup.classList.contains("show") && !$("t-panel").hidden) renderTeacherCurrent();
@@ -1207,7 +1223,7 @@
   // ---- 로비 ----
   function tryStart(){
     var c = Store.getContest();
-    var name = nameInput.value.replace(/\s+/g, " ").trim();
+    var name = cleanName(nameInput.value).replace(/\s+/g, " ").trim();
     if (!Store.school()){ $("lobby-warn").textContent = "우리 학교를 먼저 골라 주세요!"; return; }
     if (!c){ $("lobby-warn").textContent = "아직 대회가 열리지 않았어요."; return; }
     if (!isOpen(c)){ $("lobby-warn").textContent = isWaiting(c) ? fmtClock(c.openAt) + "이 되면 시작할 수 있어요. 조금만 기다려 주세요!" : c.open ? "대회 시간이 끝났어요." : "선생님이 대회를 시작할 때까지 기다려 주세요."; return; }
@@ -1216,6 +1232,17 @@
     playerName = name;
     startGame();
   }
+  // 이름에는 한글·영어·숫자·띄어쓰기만 (이모티콘·특수문자를 넣으면 다음 대회 '쉬어가기'에서 같은 친구를 못 알아봐서)
+  function cleanName(s){ return String(s).replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9 ]/g, ""); }
+  function filterName(){
+    var v = cleanName(nameInput.value);
+    if (v !== nameInput.value){
+      nameInput.value = v;
+      $("lobby-warn").textContent = "이름에는 한글·영어·숫자만 쓸 수 있어요.";
+    }
+  }
+  nameInput.addEventListener("input", function(e){ if (!e.isComposing) filterName(); });
+  nameInput.addEventListener("compositionend", filterName);
   $("btn-start").addEventListener("click", tryStart);
   nameInput.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.isComposing) tryStart(); });
   $("btn-board").addEventListener("click", function(){ show(elBoard); });
@@ -1262,7 +1289,10 @@
       if (phase !== "off") $("timeup").hidden = true;
       lastPhase = phase;
       Store.tick();
-    } else if (!elLobby.hidden && (phase === "wait" || (phase === "live" && c.closeAt))) renderLobby();
+    } else if (phase === "wait" || (phase === "live" && c.closeAt)){
+      if (!elLobby.hidden) renderLobby();
+      if (!elBoard.hidden) renderClock(c, $("board-clock"), true);
+    }
     var left = $("game-left");
     left.textContent = (!elGame.hidden && phase === "live" && c.closeAt) ? "남은 시간 " + fmtLeft(c.closeAt - Date.now()) : "";
     left.classList.toggle("urgent", !!(phase === "live" && c.closeAt && c.closeAt - Date.now() < 60000));
@@ -1505,17 +1535,18 @@
       ? escapeHtml(c.name) + "<br>" + stageText(c) + " · 순위 " + ranking().length + "명 · 전체 도전 " + Store.getRecords().length + "번"
         + '<br><span class="t-status ' + (isWaiting(c) ? 'open">⏳ ' + fmtClock(c.openAt) + '에 열려요 · 학생들은 대기실에서 기다리는 중' + (c.closeAt ? " (" + fmtClock(c.closeAt) + "에 자동 마감)" : "") : isOpen(c) ? 'open">🟢 입장 열림 · 학생들이 참가하고 있어요' + (c.closeAt ? " (" + fmtClock(c.closeAt) + "에 자동 마감)" : "")
           : c.open ? 'closed">⏰ 시간이 끝나서 자동 마감됐어요' : 'closed">🔴 입장 닫힘 · 학생들은 아직 들어올 수 없어요') + '</span>'
-      : schoolName(Store.school()) + "에는 열린 대회가 없어요. 아래에서 새 대회를 만들어 주세요.";
+      : schoolName(Store.school()) + "에는 대회가 없어요. 아래 ③에서 새 대회를 열어 주세요.";
     renderSchoolTabs($("t-schools"));
     $("t-cur-actions").hidden = !c;
-    // 새 대회 만들기는 항상 보임 (명예의 전당에 올린 뒤 바로 새 대회를 열 수 있게). 지금 대회가 있으면 새로 열 때 대체됨
-    $("t-new-title").textContent = c ? "새 대회 만들기 (지금 대회를 대체해요)" : "새 대회 만들기";
+    $("t-new-title").textContent = c ? "새 대회 열기 (지금 대회 대신)" : "새 대회 열기";
     $("t-reset-school").textContent = " " + (schoolName(Store.school()) || "이 학교") + "만 초기화 (대회·명예의 전당)";
     var tg = $("t-toggle");
     if (c){
       var live = isOpen(c) || isWaiting(c);
       tg.className = "t-btn " + (live ? "stop" : "go");
-      tg.innerHTML = isWaiting(c) ? '<i class="fa-solid fa-ban"></i> 예약 취소하기' : live ? '<i class="fa-solid fa-lock"></i> 입장 마감하기' : '<i class="fa-solid fa-play"></i> 대회 열기 (시작 시각을 정했다면 그때 열려요)';
+      var dm = c.durMin === undefined ? 5 : c.durMin;
+      tg.innerHTML = isWaiting(c) ? '<i class="fa-solid fa-ban"></i> 예약 취소하기' : live ? '<i class="fa-solid fa-lock"></i> 지금 마감하기'
+        : '<i class="fa-solid fa-play"></i> 같은 낱말로 지금 다시 열기 (' + (dm ? fmtMin(dm) : "자동 마감 없음") + ')';
     }
   }
   function renderTeacher(){
@@ -1535,7 +1566,7 @@
       });
       typeBox.appendChild(lab);
     });
-    $("t-preview-label").textContent = "대회 " + TYPES[draftType].unit + " " + TYPES[draftType].count + "개 미리보기";
+    $("t-preview-label").textContent = TYPES[draftType].unit + " " + TYPES[draftType].count + "개 확인 (학생 모두 이 순서로 쳐요)";
     var box = $("t-stages");
     box.innerHTML = "";
     TYPES[draftType].stages.forEach(function(s){
@@ -1578,6 +1609,8 @@
     draftStages = c ? c.stages.slice() : [1];
     draftWords = makeList(draftType, draftStages);
     $("t-lock").hidden = true; $("t-panel").hidden = false;
+    // 진행 중(또는 예약)인 대회가 있으면 '새 대회 열기'는 접어 두고, 없으면 펼쳐 둠
+    $("t-sec-new").open = !(c && (isOpen(c) || isWaiting(c)));
     renderTeacher();
   }
   $("t-unlock").addEventListener("click", unlock);
@@ -1614,34 +1647,45 @@
     if (!confirm("'" + last.contestName + "'의 명예의 전당 등록을 취소할까요?")) return;
     Store.undoHall().catch(function(){ alert("취소하지 못했어요. 다시 로그인해 주세요."); });
   });
+  // 시작 시각 선택 → 열리는 시각(없으면 지금). 이미 지난 시각이면 null
+  function pickOpenAt(){
+    var atH = $("t-at-h").value;
+    if (!atH) return { openAt:null };
+    var d = new Date();
+    d.setHours(+atH, +$("t-at-m").value, 0, 0);
+    if (d.getTime() <= Date.now()){ alert("이미 지난 시각이에요. 시작 시각을 다시 골라 주세요."); return false; }
+    return { openAt:d.getTime() };
+  }
+  // 새 대회 만들기 + 바로 열기(또는 예약)를 한 번에
   $("t-open").addEventListener("click", function(){
     var name = schoolName(Store.school()) + " 타자대회"; // 이름은 학교·학년군에서 자동으로 정함
     var cur = Store.getContest();
     if (cur && ranking().length && !Store.getHall().some(function(h){ return h.contestId === cur.id; })
       && !confirm("지금 대회 우승자를 아직 명예의 전당에 올리지 않았어요.\n이대로 새 대회를 열면 쉬어가는 친구 없이 시작해요. 계속할까요?")) return;
-    if (!confirm("'" + name + "'을(를) 새로 만들까요?\n지금 대회는 사라져요.\n(만든 뒤 '대회 시작'을 눌러야 학생들이 들어와요)")) return;
-    Store.openContest({ id:"c" + Date.now(), type:draftType, name:name, open:false, stages:draftStages.slice().sort(), words:draftWords.map(function(w){ return w.hint ? w : w.w; }) })
+    var t = pickOpenAt();
+    if (!t) return;
+    var mins = parseInt($("t-dur").value, 10);
+    var startAt = t.openAt || Date.now();
+    if (!confirm("'" + name + "'을(를) 열까요?\n\n시작: " + (t.openAt ? fmtClock(t.openAt) : "지금 바로") + "\n대회 시간: " + (mins ? fmtMin(mins) : "자동 마감 안 함")
+      + (cur ? "\n\n지금 대회는 사라져요." : ""))) return;
+    Store.openContest({ id:"c" + Date.now(), type:draftType, name:name, stages:draftStages.slice().sort(), words:draftWords.map(function(w){ return w.hint ? w : w.w; }),
+      open:true, openAt:t.openAt, startedAt:startAt, closeAt: mins ? startAt + mins * 60000 : null, durMin:mins })
       .then(function(){
+        $("t-sec-new").open = false;
         renderTeacher();
         $("t-current").scrollIntoView({ behavior:"smooth", block:"center" });
       })
       .catch(function(){ alert("대회를 열지 못했어요. 다시 로그인해 주세요."); });
   });
+  // 지금 대회: 진행 중이면 마감 / 예약이면 취소 / 닫혀 있으면 같은 낱말로 지금 다시 열기(전에 정한 대회 시간 그대로)
   $("t-toggle").addEventListener("click", function(){
     var c = Store.getContest();
     if (!c) return;
     var opening = !isOpen(c) && !isWaiting(c);
-    if (!opening && !confirm(isWaiting(c) ? "예약한 대회를 취소할까요?" : "입장을 마감할까요?\n지금 치고 있는 학생은 끝까지 칠 수 있지만, 새로 들어오거나 다시 도전할 수는 없어요.")) return;
-    var mins = parseInt($("t-dur").value, 10);
-    var openAt = null, atH = $("t-at-h").value;
-    if (opening && atH){
-      var d = new Date();
-      d.setHours(+atH, +$("t-at-m").value, 0, 0);
-      if (d.getTime() <= Date.now()){ alert("이미 지난 시각이에요. 시작 시각을 다시 골라 주세요."); return; }
-      openAt = d.getTime();
-    }
-    var startAt = openAt || Date.now();
-    Store.setOpen(opening, opening && mins ? startAt + mins * 60000 : null, openAt, startAt, opening ? mins : undefined).catch(function(){ alert("바꾸지 못했어요. 다시 로그인해 주세요."); });
+    if (!opening && !confirm(isWaiting(c) ? "예약한 대회를 취소할까요?" : "지금 마감할까요?\n지금 치고 있는 학생은 끝까지 칠 수 있지만, 새로 들어오거나 다시 도전할 수는 없어요.")) return;
+    var mins = c.durMin === undefined ? 5 : c.durMin;
+    var startAt = Date.now();
+    Store.setOpen(opening, opening && mins ? startAt + mins * 60000 : null, null, startAt, opening ? mins : undefined).catch(function(){ alert("바꾸지 못했어요. 다시 로그인해 주세요."); });
   });
   $("t-reset-all").addEventListener("click", function(){
     if (!confirm("모든 학교(테스트 포함)의 대회와 명예의 전당을 전부 지울까요?\n되돌릴 수 없어요.")) return;
