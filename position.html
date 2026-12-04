@@ -6,7 +6,7 @@
 <title>마카롱 타자연습 - 자리연습</title>
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="keyboard.css">
+<link rel="stylesheet" href="keyboard.css?v=2">
 <style>
   body{
     background: linear-gradient(135deg, #cfe4ff 0%, #ded4f6 30%, #f3d7ec 65%, #fbe6da 100%);
@@ -609,7 +609,9 @@
     var kEl = keyEl(target.code);
     if (kEl) kEl.classList.add("guide");
     if (target.shift){
-      var shiftEl = keyEl("ShiftLeft");
+      // 글쇠와 반대쪽 손의 Shift 하나만 안내 (왼손 글쇠 → 오른쪽 Shift, 오른손 글쇠 → 왼쪽 Shift)
+      var LEFT_HAND = ["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyA","KeyS","KeyD","KeyF","KeyG","KeyZ","KeyX","KeyC","KeyV","KeyB"];
+      var shiftEl = keyEl(LEFT_HAND.indexOf(target.code) !== -1 ? "ShiftRight" : "ShiftLeft");
       if (shiftEl) shiftEl.classList.add("guide");
     }
   }
