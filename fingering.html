@@ -254,6 +254,7 @@
   .kb-cover i{ font-size:54px; color:#d9c2ae; }
   .kb-cover small{ font-size:17px; color:#b0927c; }
   .kb-cover[hidden]{ display:none; }
+  .hands-layer.snap, .hands-layer.snap *{ transition:none !important; }
   .kb-scroll{ padding-bottom:150px; margin-bottom:-120px; }   /* 키보드 아래로 손바닥이 흐려지며 보일 자리 */
   .hands-layer{ position:absolute; left:0; top:0; z-index:30; pointer-events:none; overflow:hidden; }
   .hands-layer .fg{ transition:transform .22s cubic-bezier(.34,1.3,.64,1); }
@@ -597,6 +598,11 @@ var Hands = (function(){
 
   function layout(){
     if (!housing || !housing.offsetWidth) return;
+    // 화면에 들어올 때는 손이 늘어났다 돌아오는 움직임 없이 바로 제자리에 그린다
+    // (layout 직후 같은 순간에 그려지는 모양은 전환 효과 없이, 잠시 뒤부터 다시 부드럽게)
+    svg.classList.add("snap");
+    clearTimeout(layout._t);
+    layout._t = setTimeout(function(){ svg.classList.remove("snap"); }, 80);
     var W = housing.clientWidth;
     H = housing.clientHeight + 150;   // 키보드 아래로 손바닥이 흐려지며 사라지게
     svg.setAttribute("width", W); svg.setAttribute("height", H);
