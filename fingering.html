@@ -452,6 +452,7 @@ var Hands = (function(){
   var off = {L:{x:0,y:0}, R:{x:0,y:0}};   // Shift로 뻗을 때 손 전체가 따라 움직이는 양
   function sideOf(id){ return (id === "TL" || id.charAt(0) === "L") ? "L" : "R"; }
   function baseOf(id){ var b = geo[id].base, o = off[sideOf(id)]; return {x:b.x + o.x, y:b.y + o.y}; }
+  var snapPending = false;
   var housing, svg, geo = {}, cur = {}, outline = {L:[], R:[]}, hlEls = [], shown = true, ready = false, fadeStops, fadeRect, H = 0;
 
   function el(tag, attrs, parent){
@@ -599,10 +600,9 @@ var Hands = (function(){
   function layout(){
     if (!housing || !housing.offsetWidth) return;
     // 화면에 들어올 때는 손이 늘어났다 돌아오는 움직임 없이 바로 제자리에 그린다
-    // (layout 직후 같은 순간에 그려지는 모양은 전환 효과 없이, 잠시 뒤부터 다시 부드럽게)
+    // (전환 효과를 끈 채로 다음 update에서 그리고, 그 모양을 브라우저에 확정시킨 뒤에 효과를 다시 켠다 — 시간에 기대지 않음)
     svg.classList.add("snap");
-    clearTimeout(layout._t);
-    layout._t = setTimeout(function(){ svg.classList.remove("snap"); }, 80);
+    snapPending = true;
     var W = housing.clientWidth;
     H = housing.clientHeight + 150;   // 키보드 아래로 손바닥이 흐려지며 사라지게
     svg.setAttribute("width", W); svg.setAttribute("height", H);
@@ -641,7 +641,13 @@ var Hands = (function(){
   }
 
   // target: {code, shift} 또는 null(모두 제자리)
-  function update(target){
+  function releaseSnap(){
+    if (!snapPending) return;
+    snapPending = false;
+    void document.body.offsetHeight;   // 전환 효과 없는 상태로 지금 모양을 확정
+    svg.classList.remove("snap");
+  }
+  function update(target, keepSnap){
     if (!ready) return;
     Object.keys(geo).forEach(function(id){ cur[id] = geo[id].tip; });
     off.L = {x:0, y:0}; off.R = {x:0, y:0};
@@ -677,6 +683,7 @@ var Hands = (function(){
       placeHL(hlEls[i], m[0], m[1]);
       hlEls[i].g.setAttribute("opacity", "1");
     });
+    if (!keepSnap) releaseSnap();
     if (tipBox){
       tipBox.hidden = !id;
       if (id) tipBox.innerHTML = "<b>" + NAMES[id] + "</b>" + (target.shift ? " + 반대쪽 새끼로 Shift" : "로 눌러요");
@@ -684,7 +691,7 @@ var Hands = (function(){
   }
   // 손 올리기 배우기: 모든 손가락은 제자리, 고른 손가락(최대 2개)만 제 색으로 강조
   function focus(ids){
-    update(null);
+    update(null, true);
     if (!ready) return;
     ids.forEach(function(fid, i){
       var c = TINT[fid];
@@ -694,6 +701,7 @@ var Hands = (function(){
       placeHL(hlEls[i], fid, cur[fid]);
       hlEls[i].g.setAttribute("opacity", "1");
     });
+    releaseSnap();
   }
   function setShown(v){ shown = v; if (svg) svg.style.display = v ? "" : "none"; }
 
