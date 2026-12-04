@@ -71,6 +71,13 @@
     padding:6px 16px; border-radius:20px; display:flex; align-items:center; gap:6px;
   }
   .top-controls{ display:flex; gap:8px; }
+  .back-btn{
+    height:38px; padding:0 14px; border-radius:10px; border:none; cursor:pointer;
+    background:#7b61ff; color:#fff; box-shadow:0 3px 0 #5e35b1;
+    font-family:'ONEMobilePOP', sans-serif; font-size:15px; display:flex; align-items:center; gap:7px;
+  }
+  .back-btn:active{ transform:translateY(3px); box-shadow:none; }
+  .bar-left{ display:flex; align-items:center; gap:12px; }
   .icon-btn{
     width:38px; height:38px; border-radius:10px; border:none; cursor:pointer;
     background:#f5a623; color:#fff; font-size:16px; box-shadow:0 3px 0 #c9800f;
@@ -249,11 +256,13 @@
 <div class="screen" id="screen-game" hidden>
   <div class="game-wrap">
     <div class="top-bar">
-      <div class="tab-label"><i class="fa-solid fa-star"></i><span id="stage-name-label">낱말연습</span></div>
+      <div class="bar-left">
+        <button class="back-btn" id="btn-back" title="처음으로"><i class="fa-solid fa-house"></i> 처음으로</button>
+        <div class="tab-label"><i class="fa-solid fa-star"></i><span id="stage-name-label">낱말연습</span></div>
+      </div>
       <div class="top-controls">
         <button class="icon-btn mute" id="btn-mute" title="소리 켜기/끄기"><i class="fa-solid fa-volume-high" id="mute-icon"></i></button>
         <button class="icon-btn" id="btn-flash" title="키보드 불빛 켜기/끄기"><i class="fa-solid fa-lightbulb" id="flash-icon"></i></button>
-        <button class="icon-btn home" id="btn-back" title="처음으로"><i class="fa-solid fa-house"></i></button>
       </div>
     </div>
 

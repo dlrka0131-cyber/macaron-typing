@@ -54,7 +54,9 @@
   .stage-card.locked{ cursor:default; opacity:.55; }
   .stage-card.locked:hover{ transform:none; box-shadow:0 10px 30px rgba(91,58,138,.15); border-color:#e5deff; }
   .stage-badge{ position:absolute; top:18px; background:#f3edff; color:#5b3a8a; padding:5px 14px; border-radius:20px; font-size:14px; font-weight:bold; }
-  .stage-icon{ font-size:60px; margin-top:16px; margin-bottom:8px; }
+  .stage-icon{ font-size:60px; margin-top:10px; margin-bottom:4px; height:76px; display:flex; justify-content:center; }
+  .stage-icon .creature-svg{ width:76px; height:76px; filter:drop-shadow(0 4px 4px rgba(0,0,0,.13)); transition:transform .2s; }
+  .stage-card:hover .stage-icon .creature-svg{ transform:translateY(-4px) rotate(-6deg); }
   .stage-title{ font-size:20px; color:#5b3a8a; font-family:'ONEMobilePOP', sans-serif; }
   .stage-desc{ font-size:13px; color:#9c8fc7; margin-top:4px; }
 
@@ -199,6 +201,50 @@
   .back-btn:active{ transform:translateY(3px); box-shadow:none; }
   .bar-left{ display:flex; align-items:center; gap:12px; }
   /* 키보드 가리기: 키보드 자리에 그대로 크림색 덮개 */
+  /* 맨 위 안내 문구 = 손 올리기 배우기 버튼 */
+  .tutor-start{ border:3px solid #ff8fc8; cursor:pointer; font-family:'ONEMobilePOP', sans-serif; font-weight:400; display:inline-flex; align-items:center; gap:12px;
+    font-size:22px; padding:12px 16px 12px 24px; color:#5e35b1; background:linear-gradient(180deg,#fff,#fff3f8);
+    animation:tutorGlow 1.8s ease-in-out infinite; transition:transform .15s; }
+  @keyframes tutorGlow{
+    0%,100%{ box-shadow:0 0 0 3px rgba(255,143,200,.35), 0 0 14px 4px rgba(255,111,181,.45), 0 4px 10px rgba(0,0,0,.06); border-color:#ff8fc8; }
+    50%{ box-shadow:0 0 0 6px rgba(186,140,255,.35), 0 0 30px 10px rgba(160,124,255,.55), 0 4px 10px rgba(0,0,0,.06); border-color:#b58cff; }
+  }
+  .tutor-start i{ color:#ff6fb5; font-size:26px; }
+  .tutor-start .go{ background:#ff6fb5; color:#fff; border-radius:20px; padding:6px 16px; font-size:18px; box-shadow:0 3px 0 #e04d97; }
+  .tutor-start:hover{ transform:translateY(-3px) scale(1.03); }
+  .header-section .tutor-start{ margin-top:6px; }
+  /* 손 올리기 안내판 (장면 가운데) */
+  .tutor-panel{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:6; width:min(760px,86%);
+    background:rgba(255,255,255,.96); border-radius:24px; padding:12px 28px 14px; text-align:center;
+    box-shadow:0 8px 0 rgba(94,53,177,.12), 0 12px 24px rgba(0,0,0,.08);
+  }
+  .tutor-panel[hidden]{ display:none; }
+  .tutor-step{ display:inline-block; background:#ede7ff; color:#5e35b1; border-radius:14px; padding:3px 14px; font-size:15px; font-weight:bold; margin-bottom:2px; transition:background .2s; }
+  .tutor-step.idle{ visibility:hidden; }
+  .tutor-keys.tight{ gap:8px; }
+  .tk-col{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .tk-col .num{ display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%;
+    color:#3d2c66; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.15); font-family:'ONEMobilePOP', sans-serif; font-size:20px; }
+  .tk-col .num.blank{ visibility:hidden; }
+  .tutor-keys{ align-items:flex-end; }
+  .tutor-step.bad{ background:#ff6f6f; color:#fff; }
+  .tutor-step.good{ background:#4fb98a; color:#fff; }
+  .tutor-title{ font-family:'ONEMobilePOP', sans-serif; font-size:32px; color:#3d2c66; line-height:1.25; }
+  .tutor-title .num{ display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%;
+    color:#3d2c66; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.15); vertical-align:middle; margin:0 4px; font-size:22px; }
+  .tutor-title .ch{ font-style:normal; font-size:44px; color:#ef6c00; vertical-align:-3px; margin:0 2px; }
+  .tutor-title .ch2{ font-weight:400; color:#ef6c00; }
+  .tutor-sub{ font-size:22px; color:#3d2c66; font-weight:bold; margin-top:4px; line-height:1.45; word-break:keep-all; }
+  .tutor-sub b{ color:#e0457b; }
+  .tutor-keys{ display:flex; justify-content:center; gap:14px; margin-top:10px; }
+  .tutor-key{ min-width:66px; height:66px; padding:0 12px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-size:34px; font-weight:900; background:#ff9800; color:#fff; box-shadow:0 4px 0 #ef6c00; transition:all .2s; }
+  .tutor-key.sm{ min-width:56px; height:56px; font-size:28px; }
+  .tutor-key.now{ transform:scale(1.12); box-shadow:0 4px 0 #ef6c00, 0 0 0 4px rgba(255,152,0,.25); }
+  .tutor-key.later{ background:#ffe0b2; color:#c77700; box-shadow:0 4px 0 #ffcc80; }
+  .tutor-key.hit{ background:#4fb98a; color:#fff; box-shadow:0 4px 0 #2f8f66; }
+  .tutor-key.done{ background:#4fb98a; box-shadow:0 4px 0 #2f8f66; }
   .kb-cover{
     position:absolute; inset:-7px; z-index:50; border-radius:40px;
     background:repeating-linear-gradient(135deg,#fff6ea 0 22px,#fdeedd 22px 44px);
@@ -285,7 +331,7 @@
   <a href="index.html" class="home-btn"><i class="fa-solid fa-house"></i> 처음으로</a>
   <div class="header-section">
     <div class="main-title">🍬 마카롱 타자연습</div>
-    <div class="sub-desc">빛나는 손을 따라 어느 손가락으로 칠지 익혀봐요!</div>
+    <button class="sub-desc tutor-start" id="btn-tutor"><i class="fa-solid fa-hand"></i>처음이라면 여기부터! 키보드에 손 올리는 법 배우기 <span class="go">시작</span></button>
   </div>
   <div class="stage-grid" id="stage-grid"></div>
 </div>
@@ -323,6 +369,7 @@
           <div class="creature-queue" id="creature-queue"></div>
           <div class="toast" id="toast"></div>
           <div class="finger-tip" id="finger-tip" hidden></div>
+          <div class="tutor-panel" id="tutor-panel" hidden></div>
         </div>
 
         <div class="kb-scroll" id="keyboard-mount"></div>
@@ -629,9 +676,22 @@ var Hands = (function(){
       if (id) tipBox.innerHTML = "<b>" + NAMES[id] + "</b>" + (target.shift ? " + 반대쪽 새끼로 Shift" : "로 눌러요");
     }
   }
+  // 손 올리기 배우기: 모든 손가락은 제자리, 고른 손가락(최대 2개)만 제 색으로 강조
+  function focus(ids){
+    update(null);
+    if (!ready) return;
+    ids.forEach(function(fid, i){
+      var c = TINT[fid];
+      hlEls[i].paths[0].setAttribute("fill", c);
+      hlEls[i].paths[0].setAttribute("stroke", c);
+      hlEls[i].g.style.filter = "drop-shadow(0 0 5px " + c + ")";
+      placeHL(hlEls[i], fid, cur[fid]);
+      hlEls[i].g.setAttribute("opacity", "1");
+    });
+  }
   function setShown(v){ shown = v; if (svg) svg.style.display = v ? "" : "none"; }
 
-  return {build:build, layout:layout, update:update, shiftFor:shiftFor, setShown:setShown};
+  return {build:build, layout:layout, update:update, focus:focus, shiftFor:shiftFor, setShown:setShown, tint:function(id){ return TINT[id]; }, fingerOf:function(c){ return FINGER_OF[c]; }};
 })();
 </script>
 <script>
@@ -694,7 +754,7 @@ var Hands = (function(){
       keys:[
         {code:"KeyT", label:"ㅆ", shift:true}, {code:"KeyO", label:"ㅒ", shift:true}, {code:"KeyP", label:"ㅖ", shift:true}
       ], target:30 },
-    { id:10, unlocked:true, emoji:"👑", name:"전체 도전", desc:"모든 자리 종합",
+    { id:10, unlocked:true, crown:true, emoji:"👑", name:"전체 도전", desc:"모든 자리 종합",
       keys:[
         {code:"KeyA", label:"ㅁ"}, {code:"KeyS", label:"ㄴ"}, {code:"KeyD", label:"ㅇ"}, {code:"KeyF", label:"ㄹ"},
         {code:"KeyJ", label:"ㅓ"}, {code:"KeyK", label:"ㅏ"}, {code:"KeyL", label:"ㅣ"}, {code:"Semicolon", label:";"},
@@ -815,7 +875,7 @@ var Hands = (function(){
     hintsOn = !hintsOn;
     hintIcon.className = hintsOn ? "fa-solid fa-lightbulb" : "fa-regular fa-lightbulb";
     hintBtn.classList.toggle("off", !hintsOn);
-    if (current && currentTarget) setGuide(currentTarget);
+    refreshGuide();
   });
 
   // ---- Creature SVG ----
@@ -837,6 +897,12 @@ var Hands = (function(){
       + '</svg>';
   }
 
+  // 단계 카드마다 다른 맛 마카롱 친구 (껍질, 크림)
+  // 무지개 순서: 빨 → 주 → 노 → 초 → 파 → 남 → 보 → 핑크 → 갈색 (10단계는 왕관)
+  var CARD_FLAVORS = [
+    ["#FFB3B3","#FF7F86"], ["#FFD0A3","#FFA860"], ["#FFE7A0","#FFD45E"], ["#B9EBCB","#7FD6A0"], ["#B8D6FF","#73A9F2"],
+    ["#BAC0F5","#7F8ADF"], ["#E0C4F7","#B98AEA"], ["#FFC4E1","#F59AC6"], ["#E8D0BA","#C49A78"]
+  ];
   // ---- Stage select rendering ----
   function renderStageGrid(){
     stageGrid.innerHTML = "";
@@ -863,7 +929,7 @@ var Hands = (function(){
       card.className = "stage-card" + (s.unlocked ? "" : " locked");
       card.innerHTML =
         '<div class="stage-badge">' + (s.unlocked ? (s.no || s.id) + "단계" : "곧 만나요!") + '</div>' +
-        '<div class="stage-icon">' + (s.unlocked ? s.emoji : '<i class="fa-solid fa-lock"></i>') + '</div>' +
+        '<div class="stage-icon">' + (s.unlocked ? (s.crown ? s.emoji : creatureSVG(CARD_FLAVORS[((s.no || s.id) - 1) % CARD_FLAVORS.length][0], CARD_FLAVORS[((s.no || s.id) - 1) % CARD_FLAVORS.length][1], true)) : '<i class="fa-solid fa-lock"></i>') + '</div>' +
         '<div class="stage-title">' + s.name + '</div>' +
         '<div class="stage-desc">' + s.desc + '</div>';
       if (s.unlocked){
@@ -934,7 +1000,7 @@ var Hands = (function(){
     handsOn = !handsOn;
     handsBtn.classList.toggle("off", !handsOn);
     Hands.setShown(handsOn && kbOn);
-    if (current && currentTarget) setGuide(currentTarget);
+    refreshGuide();
   });
   // 키보드 가리기: 덮개를 씌우고 손 그림도 함께 숨긴다
   var kbOn = true, kbCover = null;
@@ -950,13 +1016,18 @@ var Hands = (function(){
     }
     kbCover.hidden = kbOn;
     Hands.setShown(handsOn && kbOn);
-    if (current && currentTarget) setGuide(currentTarget);
+    refreshGuide();
   });
   window.addEventListener("resize", function(){
     if (elGame.hidden) return;
     Hands.layout();
-    if (current && currentTarget && listening) setGuide(currentTarget);
+    if (tutor) renderTutor();
+    else if (current && currentTarget && listening) setGuide(currentTarget);
   });
+  function refreshGuide(){
+    if (tutor) renderTutor();
+    else if (current && currentTarget) setGuide(currentTarget);
+  }
 
   // ---- Stats ----
   function renderPips(target){
@@ -1001,6 +1072,7 @@ var Hands = (function(){
 
   // ---- Game flow ----
   function startStage(stage){
+    endTutor();
     current = stage;
     correctCount = 0;
     attemptsCorrect = 0; attemptsWrong = 0;
@@ -1071,6 +1143,7 @@ var Hands = (function(){
 
   function exitToSelect(){
     listening = false;
+    endTutor();
     clearGuide();
     elGame.hidden = true;
     finalPopup.style.display = "none";
@@ -1079,7 +1152,188 @@ var Hands = (function(){
 
   document.getElementById("btn-back").addEventListener("click", exitToSelect);
   document.getElementById("btn-home").addEventListener("click", exitToSelect);
-  document.getElementById("btn-replay").addEventListener("click", function(){ startStage(current); });
+  document.getElementById("btn-replay").addEventListener("click", function(){ if (current && current.tutor) startTutor(); else startStage(current); });
+
+  // ---- 손 올리기 배우기 (처음 키보드를 만지는 학생용) ----
+  // 한 화면에 한 가지씩: 돌기 찾기 → 손가락 쌍 → 엄지 → 여덟 자리 차례로 → 섞어서 (단계마다 30번)
+  // 손가락 이름은 쉬운 말로: 두 번째 손가락 · 가운데 손가락 · 네 번째 손가락 · 새끼손가락 · 엄지
+  var HOME_KEYS = [{code:"KeyA", label:"ㅁ"}, {code:"KeyS", label:"ㄴ"}, {code:"KeyD", label:"ㅇ"}, {code:"KeyF", label:"ㄹ"},
+                   {code:"KeyJ", label:"ㅓ"}, {code:"KeyK", label:"ㅏ"}, {code:"KeyL", label:"ㅣ"}, {code:"Semicolon", label:";"}];
+  function alt(a, b, n){ var r = []; for (var i = 0; i < n; i++) r.push(i % 2 ? b : a); return r; }
+  function mixed(n){
+    var r = [], prev = null;
+    while (r.length < n){
+      var k = HOME_KEYS[Math.floor(Math.random() * HOME_KEYS.length)];
+      if (k !== prev){ r.push(k); prev = k; }
+    }
+    return r;
+  }
+  // 두 글쇠를 섞어서 n번 (같은 글쇠는 두 번까지만 연달아)
+  function pairMix(a, b, n){
+    var r = [];
+    while (r.length < n){
+      var k = Math.random() < .5 ? a : b;
+      if (r.length >= 2 && r[r.length-1] === k && r[r.length-2] === k) k = (k === a ? b : a);
+      r.push(k);
+    }
+    return r;
+  }
+  var K = {}; HOME_KEYS.forEach(function(k){ K[k.code] = k; });
+  var SPACE = {code:"Space", label:"스페이스바"};
+  // 30단계: 단계마다 글자 몇 개를 한 번씩 차례로 친다 (자리 찾기 → 손가락 하나씩 → 한 손씩 → 섞어서)
+  K.Space = SPACE;
+  function seq(str){ return str.split(" ").map(function(c){ return K[c]; }); }
+  function n(id, num){ return "<span class=num style=background:{" + id + "}>" + num + "</span> "; }
+  function ch(t){ return "<i class=ch>" + t + "</i>"; }
+  // 글쇠 → 손가락 번호 동그라미 (손 그림 번호와 같은 색)
+  var NUM_OF = {KeyF:["Li",2], KeyJ:["Ri",2], KeyD:["Lm",3], KeyK:["Rm",3], KeyS:["Lr",4], KeyL:["Rr",4], KeyA:["Lp",5], Semicolon:["Rp",5]};
+  function fn(codes){ return codes.split(" ").map(function(c){ return n(NUM_OF[c][0], NUM_OF[c][1]); }).join(""); }
+  var TUTOR_STEPS = [
+    {title:ch("ㄹ") + " 과 " + ch("ㅓ") + " 를 찾아요", sub:"<b>볼록한 점</b>이 있어요.<br>손가락으로 만져 보고, 꾹 눌러 봐요!",
+     keys:seq("KeyF KeyJ"), noHand:true},
+    {title:n("Li",2) + "두 번째 손가락을 " + ch("ㄹ") + " 과 " + ch("ㅓ") + " 에", keys:seq("KeyF KeyJ")},
+    {title:n("Lm",3) + "가운데 손가락을 " + ch("ㅇ") + " 과 " + ch("ㅏ") + " 에", keys:seq("KeyD KeyK")},
+    {title:n("Lr",4) + "네 번째 손가락을 " + ch("ㄴ") + " 과 " + ch("ㅣ") + " 에", keys:seq("KeyS KeyL")},
+    {title:n("Lp",5) + "새끼손가락을 " + ch("ㅁ") + " 과 " + ch(";") + " 에", keys:seq("KeyA Semicolon")},
+    {title:"엄지를 <b class=ch2>긴 막대</b>에 올려요", keys:seq("Space"), fingers:["TL","TR"]},
+    {title:"왼손 차례로", keys:seq("KeyA KeyS KeyD KeyF")},
+    {title:"오른손 차례로", keys:seq("KeyJ KeyK KeyL Semicolon")},
+    {title:"왼손 거꾸로", keys:seq("KeyF KeyD KeyS KeyA")},
+    {title:"오른손 거꾸로", keys:seq("Semicolon KeyL KeyK KeyJ")},
+    {title:"두 손 차례로", keys:seq("KeyA KeyS KeyD KeyF KeyJ KeyK KeyL Semicolon")},
+    {title:n("Li",2) + "두 번째 손가락 번갈아", keys:seq("KeyF KeyJ KeyF KeyJ")},
+    {title:n("Lm",3) + "가운데 손가락 번갈아", keys:seq("KeyD KeyK KeyD KeyK")},
+    {title:n("Lr",4) + "네 번째 손가락 번갈아", keys:seq("KeyS KeyL KeyS KeyL")},
+    {title:n("Lp",5) + "새끼손가락 번갈아", keys:seq("KeyA Semicolon KeyA Semicolon")},
+    // 16~30: 쉬운 단계 — 바로 옆 손가락끼리, 짧게, 섞지 않고. 글쇠 위에 손가락 번호가 붙는다 (nums)
+    {title:"왼손", keys:seq("KeyF KeyD"), nums:true},
+    {title:"오른손", keys:seq("KeyJ KeyK"), nums:true},
+    {title:"왼손", keys:seq("KeyD KeyS"), nums:true},
+    {title:"오른손", keys:seq("KeyK KeyL"), nums:true},
+    {title:"왼손", keys:seq("KeyS KeyA"), nums:true},
+    {title:"오른손", keys:seq("KeyL Semicolon"), nums:true},
+    {title:"왼손", keys:seq("KeyF KeyD KeyS"), nums:true},
+    {title:"오른손", keys:seq("KeyJ KeyK KeyL"), nums:true},
+    {title:"왼손 한 줄", keys:seq("KeyA KeyS KeyD KeyF"), nums:true},
+    {title:"오른손 한 줄", keys:seq("KeyJ KeyK KeyL Semicolon"), nums:true},
+    {title:"왼손과 엄지", keys:seq("KeyF Space"), nums:true},
+    {title:"오른손과 엄지", keys:seq("KeyJ Space"), nums:true},
+    {title:"두 손", keys:seq("KeyF KeyJ"), nums:true},
+    {title:"두 손", keys:seq("KeyD KeyK"), nums:true},
+    {title:"마지막!", keys:seq("KeyF KeyJ KeyD KeyK"), nums:true}
+  ];
+  var tutor = null;   // {step, keys, done:{code:true}, idx}
+  var tutorPanel = document.getElementById("tutor-panel");
+  var TUTOR_STAGE = {tutor:true, id:0, name:"손 올리기", keys:[], target:TUTOR_STEPS.length};
+
+  function enterStep(i){
+    var st = TUTOR_STEPS[i];
+    tutor = {step:i, keys:st.keysFn ? st.keysFn() : st.keys, idx:0, busy:false};
+    renderTutor();
+  }
+  function startTutor(){
+    current = TUTOR_STAGE;
+    correctCount = 0; attemptsCorrect = 0; attemptsWrong = 0; streak = 0;
+    rewardGridEl.innerHTML = '<div class="reward-empty" id="reward-empty">아직 없어요</div>';
+    stageNameLabel.textContent = "키보드에 손 올리기";
+    lvBadge.textContent = "처음";
+    avatarSlot.innerHTML = creatureSVG("#FFD9E4", "#FF8FA6", true);
+    queueEl.hidden = true;
+    TUTOR_STAGE.target = TUTOR_STEPS.length;   // 오른쪽 STAGE 칸 = 30단계 중 몇 단계
+    renderPips(TUTOR_STEPS.length);
+    updateStats();
+    elSelect.hidden = true;
+    finalPopup.style.display = "none";
+    elGame.hidden = false;
+    listening = false;
+    Hands.layout();
+    enterStep(0);
+  }
+  function endTutor(){
+    tutor = null;
+    tutorPanel.hidden = true;
+    queueEl.hidden = false;
+  }
+  function renderTutor(){
+    var st = TUTOR_STEPS[tutor.step], keys = tutor.keys, now = keys[tutor.idx];
+    var title = st.title.replace(/\{(\w+)\}/g, function(m, id){ return Hands.tint(id); });
+    // 칠 글자를 차례로: 친 글자는 초록, 지금 칠 글자는 주황, 남은 글자는 연한 주황 (체크 표시 없음)
+    var many = keys.length > 4;
+    var keysHtml = keys.map(function(k, i){
+      var cls = i < tutor.idx ? " hit" : i === tutor.idx ? " now" : " later";
+      var key = '<div class="tutor-key' + cls + (many && k.code !== "Space" ? " sm" : "") + '">' + k.label + '</div>';
+      if (!st.nums) return key;
+      // 글쇠 바로 위에 그 글쇠를 누르는 손가락 번호 (엄지 글쇠는 번호 없음)
+      var nf = NUM_OF[k.code];
+      var badge = nf ? '<span class="num" style="background:' + Hands.tint(nf[0]) + '">' + nf[1] + '</span>' : '<span class="num blank"></span>';
+      return '<div class="tk-col">' + badge + key + '</div>';
+    }).join("");
+    tutorPanel.innerHTML = '<div class="tutor-step idle">&nbsp;</div>' +
+      '<div class="tutor-title">' + title + '</div>' + (st.sub ? '<div class="tutor-sub">' + st.sub + '</div>' : '') +
+      '<div class="tutor-keys' + (keys.length > 8 ? " tight" : "") + '">' + keysHtml + '</div>';
+    tutorPanel.hidden = false;
+    document.querySelectorAll(".key.guide").forEach(function(k){ k.classList.remove("guide"); });
+    if (hintsOn && now){ var e = keyEl(now.code); if (e) e.classList.add("guide"); }
+    // 손 그림: 지금 칠 손가락만 제 색으로 빛남 (엄지 단계는 두 엄지 모두, 자리 찾기 단계는 강조 없음)
+    var f = st.noHand ? [] : st.fingers ? st.fingers : (now ? [Hands.fingerOf(now.code)] : []);
+    Hands.focus(hintsOn ? f : []);
+  }
+  function tutorFlash(cls, msg){
+    var pill = tutorPanel.querySelector(".tutor-step");
+    if (!pill) return;
+    pill.className = "tutor-step " + cls;
+    pill.textContent = msg;
+    clearTimeout(tutorFlash._t);
+    tutorFlash._t = setTimeout(function(){
+      if (!tutor) return;
+      var p2 = tutorPanel.querySelector(".tutor-step");
+      if (!p2) return;
+      p2.className = "tutor-step idle";
+      p2.innerHTML = "&nbsp;";
+    }, 900);
+  }
+  function tutorKey(code){
+    if (tutor.busy) return;
+    var st = TUTOR_STEPS[tutor.step], keys = tutor.keys;
+    var ok = keys[tutor.idx] && keys[tutor.idx].code === code;
+    if (ok){ tutor.idx++; tutor.hit = code; }
+    if (!ok){
+      playWrong();
+      attemptsWrong++;
+      updateStats();
+      tutorFlash("bad", "빛나는 곳을 눌러요!");
+      sceneEl.classList.remove("shake"); void sceneEl.offsetWidth; sceneEl.classList.add("shake");
+      return;
+    }
+    playCorrect();
+    var kEl = keyEl(code);
+    if (kEl){ kEl.classList.add("pop"); setTimeout(function(){ kEl.classList.remove("pop"); }, 300); }
+    var finished = tutor.idx >= keys.length;
+    attemptsCorrect++;
+    renderTutor();
+    if (!finished){ updateStats(); return; }
+    tutor.busy = true;
+    correctCount = tutor.step + 1;
+    updateStats();
+    tutorFlash("good", tutor.step + 1 < TUTOR_STEPS.length ? "잘했어요!" : "완성!");
+    setTimeout(function(){
+      if (!tutor) return;
+      if (tutor.step + 1 < TUTOR_STEPS.length) enterStep(tutor.step + 1);
+      else finishTutor();
+    }, 900);
+  }
+  function finishTutor(){
+    endTutor();
+    clearGuide();
+    document.getElementById("final-msg").textContent = "손 올리기 완성!";
+    document.getElementById("final-sub").textContent = "이제 1단계에서 왼손 자리 ㅁㄴㅇㄹ를 연습해 봐요!";
+    var nextBtn = document.getElementById("btn-next-stage");
+    nextBtn.hidden = false;
+    nextBtn.onclick = function(){ startStage(STAGES[0]); };
+    elGame.hidden = true;
+    finalPopup.style.display = "flex";
+  }
+  document.getElementById("btn-tutor").addEventListener("click", startTutor);
 
   // ---- Keyboard press handling (adapted from key_macaron.html) ----
   // keyEl/getExactKeyCode/updateLEDs/renderKeyboard come from keyboard.js
@@ -1096,6 +1350,7 @@ var Hands = (function(){
     if (kElAny) kElAny.classList.add('pressed');
     updateLEDs(event);
 
+    if (tutor && !elGame.hidden){ tutorKey(event.code); return; }
     if (!listening || !current) return;
     if (event.code === currentTarget.code && event.shiftKey === !!currentTarget.shift){ onCorrect(event.code); }
     else if (current.keys.some(function(k){ return k.code === event.code; })){ onWrong(); }
