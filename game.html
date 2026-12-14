@@ -55,8 +55,8 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
 @keyframes jump{from{opacity:0;transform:translateY(24px) scale(.6)}}
 @media (prefers-reduced-motion:reduce){.title .w i,.title .nt{animation:none}}
 .lead{font-size:19px;font-weight:600;color:var(--muted);margin-top:8px}
-.modes{display:flex;gap:28px;margin-top:5vh}
-.mode{width:380px;padding:26px 26px 28px;border-radius:32px;border:3px solid var(--line);background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
+.modes{display:flex;gap:22px;margin-top:5vh}
+.mode{width:310px;padding:22px 22px 24px;border-radius:32px;border:3px solid var(--line);background:var(--panel);text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
 .mode:hover,.mode:focus-visible{transform:translateY(-6px);border-color:var(--c);background:rgba(255,255,255,.11);outline:none}
 .mode .art{height:150px;border-radius:22px;background:rgba(0,0,0,.18);margin-bottom:14px;position:relative;overflow:hidden}
 .mode h2{font-family:POP;font-weight:normal;font-size:36px}
@@ -87,9 +87,21 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
 .mini i.g{margin-left:8px}
 .mini span.lit i{background:var(--md)}
 .go{margin-top:4vh;display:flex;align-items:center;gap:14px;font-size:18px;font-weight:700;color:var(--muted)}
-.start{font-family:POP;font-size:26px;padding:14px 40px;border-radius:24px;border:0;background:var(--md);color:var(--plum);box-shadow:0 6px 0 #D8A93C;transition:transform .08s,box-shadow .08s}
-.start:active{transform:translateY(5px);box-shadow:0 1px 0 #D8A93C}
-.start small{font:800 14px Pretendard;opacity:.6;margin-left:8px}
+.start{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:POP;font-size:28px;color:#5A2A3E;padding:12px 40px 12px 14px;border-radius:999px;border:0;
+ background:linear-gradient(180deg,#FFD3E2 0%,#FFAFCB 55%,#F58DB2 100%);box-shadow:0 7px 0 #C9668C,0 14px 24px rgba(20,10,50,.35);transition:transform .08s,box-shadow .08s}
+.start::before{content:'';position:absolute;left:22px;right:22px;top:6px;height:11px;border-radius:999px;background:rgba(255,255,255,.55);pointer-events:none}
+.start::after{content:'';order:-1;width:40px;height:40px;border-radius:50%;flex:none;box-shadow:0 3px 0 #E07CA2;
+ background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 2l12 7-12 7z' fill='%23E0709A'/%3E%3C/svg%3E") 55% 50%/18px no-repeat}
+.start.next::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 3l6 6-6 6' fill='none' stroke='%23E0709A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:50% 50%}
+.start:active{transform:translateY(6px);box-shadow:0 1px 0 #C9668C}
+.start small{font:800 14px Pretendard;opacity:.6}
+.start .spk{font:900 17px Pretendard;color:#C9507E;background:#fff;border-radius:10px;padding:7px 16px;box-shadow:0 3px 0 #E07CA2;margin-right:-4px}
+.start:has(.spk){font-size:24px}
+.start:has(.spk)::after{display:none}
+.start:has(.spk){padding-left:16px}
+.card .btns button .spk{font:900 13px Pretendard;color:var(--plum);background:var(--cream);border-radius:7px;padding:3px 8px;margin-right:2px}
+.spk.nudge{animation:nudge .5s}
+@keyframes nudge{0%,100%{transform:none}20%{transform:translateY(-6px) scale(1.12)}40%{transform:translateY(0)}60%{transform:translateY(-4px) scale(1.08)}}
 
 /* 노래 고르기 */
 .songwrap{display:grid;grid-template-columns:1fr 400px;gap:24px;margin-top:3vh;width:100%}
@@ -177,6 +189,75 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
 .card .btns{display:flex;gap:10px;margin-top:10px;width:100%}
 .card .btns button{flex:1;border:0;border-radius:18px;padding:13px 6px;font-weight:900;font-size:16px;background:#EFE4F7;color:var(--plum)}
 .card .btns button.main{background:var(--plum);color:var(--cream)}
+/* 낱말 모드 */
+.chainSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.field.word .chainSvg{display:block}
+.wbig{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:12px;pointer-events:none}
+.field.word .wbig{display:flex}
+.wbig .syl{display:inline-flex;flex-direction:column;align-items:center;gap:8px;transition:transform .25s}
+.wbig .syl b{font-family:POP;font-weight:normal;font-size:min(170px,30vh);line-height:1;color:rgba(255,246,233,.08);transition:color .2s}
+.wbig .syl.done b{color:rgba(255,246,233,.24)}
+.wbig.win .syl b{color:rgba(255,224,138,.5)}
+.wbig.win .syl{transform:scale(1.06)}
+.chips{display:flex;gap:4px}
+.chips i{font:900 15px Pretendard;font-style:normal;min-width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:rgba(255,246,233,.5)}
+.chips i.lit{background:var(--c);color:#3A2763}
+.chips i.next{outline:2px solid var(--c);color:#FFF6E9}
+.chips i.miss{background:rgba(255,175,203,.25);color:#FFAFCB}
+.wnext{position:absolute;right:6px;top:8px;display:none;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.field.word .wnext{display:flex}
+.wnext small{font:800 13px Pretendard;color:var(--muted)}
+.wnext span{font-family:POP;font-size:24px;color:rgba(255,246,233,.55)}
+.wnext span+span{font-size:19px;opacity:.6}
+.wnext span+span+span{font-size:16px;opacity:.45}
+.mode .art svg.ln{position:absolute;inset:0;width:100%;height:100%}
+.mode .art .wd{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:POP;font-size:54px;color:rgba(255,246,233,.14)}
+/* 낱말연습 세 쪽 */
+.steps{display:flex;align-items:center;gap:10px;margin-top:3vh}
+.steps span{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--muted);opacity:.6}
+.steps span i{font:900 14px Pretendard;font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14)}
+.steps span.on{opacity:1;color:var(--cream)}
+.steps span.on i{background:var(--md);color:var(--plum)}
+.steps span.ok{opacity:.9}
+.steps span.ok i{background:var(--rg);color:var(--plum)}
+.steps b{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+#words .h2{margin-top:2.5vh}
+.wbody{margin-top:3.5vh;display:flex;gap:22px;justify-content:center}
+.bigm{width:360px;padding:24px 24px 26px;border-radius:32px;border:3px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .15s,border-color .15s,background .15s}
+.bigm svg{width:120px;height:120px}
+.bigm b{font-family:POP;font-weight:normal;font-size:38px}
+.bigm small{font-size:17px;font-weight:700;color:var(--muted);line-height:1.5}
+.bigm:hover{transform:translateY(-4px);border-color:var(--c)}
+.bigm.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-4px);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 45%,#2a1b4d)}
+.bigm.on small{color:var(--cream)}
+.spd{width:170px;padding:18px 12px 18px;border-radius:26px;border:3px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .15s,border-color .15s}
+.spd .t{font-family:POP;font-size:28px}
+.spd .s{font-size:15px;font-weight:700;color:var(--muted);line-height:1.4;text-align:center}
+.spd:hover{transform:translateY(-4px);border-color:var(--c)}
+.spd.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-4px);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 45%,#2a1b4d)}
+.spd.on .s{color:var(--cream)}
+.meter{display:flex;gap:4px;align-items:flex-end;height:32px}
+.meter i{width:9px;border-radius:3px;background:rgba(255,255,255,.15)}
+.meter i.f{background:var(--c)}
+.whint{margin-top:2.5vh;font-size:16px;font-weight:700;color:var(--muted)}
+/* 낱말 어려운 모드: 받는 줄 아래에 낱말 */
+.field.hard .lanes{bottom:118px}
+.field.hard .wbig,.field.hard .wnext{display:none}
+.field.hard .judge{top:6%}
+.field.hard .combo{top:calc(6% + 66px)}
+.field.hard::after{content:'';position:absolute;left:0;right:0;bottom:116px;height:3px;border-radius:3px;background:rgba(255,246,233,.35)}
+.wlist{position:absolute;left:0;right:0;bottom:0;height:110px;display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
+.field.hard .wlist{display:flex}
+.wlist .now{display:flex;align-items:flex-end;gap:14px}
+.wlist .now .s{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wlist .now b{font-family:POP;font-weight:normal;font-size:40px;line-height:1;color:rgba(255,246,233,.35)}
+.wlist .now .s.done b{color:#FFF6E9}
+.wlist .now .s.on b{color:rgba(255,246,233,.7)}
+.wlist .now.win b{color:#FFE08A}
+.wlist .chips i{min-width:22px;height:22px;font-size:13px;border-radius:7px}
+.wlist span{font-family:POP;font-size:22px;color:rgba(255,246,233,.4);line-height:1.1}
+.wlist span+span{font-size:17px;opacity:.6}
+.mode .art .row4{position:absolute;left:0;right:0;bottom:22px;height:3px;background:rgba(255,246,233,.25)}
 @media (prefers-reduced-motion:reduce){.sky i,.lane.cur::after,.key.soon .bc{animation:none}}
 </style>
 </head>
@@ -192,6 +273,22 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
   <h1 class="title" aria-label="리듬 타자 게임"><span class="tw" style="left:-26px;top:6px"></span><span class="tw" style="right:-22px;bottom:14px;width:11px;height:11px"></span><span class="w s"><i style="--c:var(--ix);--d:#D9759C;animation-delay:0s">리</i><i style="--c:var(--md);--d:#D9A83C;animation-delay:0.06s">듬</i></span><span class="w"><i style="--c:var(--rg);--d:#4FAE82;animation-delay:0.14s">타</i><i style="--c:var(--pk);--d:#5A93D6;animation-delay:0.2s">자</i><i style="--c:var(--ix);--d:#D9759C;animation-delay:0.26s">게</i><i style="--c:var(--md);--d:#D9A83C;animation-delay:0.32s">임</i></span><svg class="nt" viewBox="0 0 44 52" aria-hidden="true"><path d="M17 40V10l22-6v28" fill="none" stroke="#FFE08A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 16l22-6" stroke="#FFE08A" stroke-width="5"/><ellipse cx="11" cy="41" rx="8" ry="6.5" fill="#FFE08A"/><ellipse cx="33" cy="33" rx="8" ry="6.5" fill="#FFE08A"/></svg></h1>
   <p class="lead">떨어지는 글자를 손가락 자리로 받아요</p>
   <div class="modes">
+   <button class="mode" data-go="place" style="--c:var(--rg)">
+    <div class="art" id="artPlace"></div>
+    <h2>자리연습</h2><p>손가락 자리를 익혀요.<br>연습과 노래가 있어요.<kbd>1</kbd></p>
+   </button>
+   <button class="mode" data-go="words" data-w1="1" style="--c:var(--md)">
+    <div class="art" id="artWord"></div>
+    <h2>낱말연습</h2><p>이어진 글자를 차례로 쳐서<br>낱말을 만들어요.<kbd>2</kbd></p>
+   </button>
+  </div>
+  <p class="nosound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>스피커가 없어도 괜찮아요. 글자가 떨어지는 줄이 박자마다 반짝여요.</p>
+ </section>
+
+ <!-- 자리연습 고르기 -->
+ <section class="screen" id="place" hidden>
+  <h2 class="h2">자리연습</h2>
+  <div class="modes">
    <button class="mode" data-go="practice" style="--c:var(--rg)">
     <div class="art" id="artPractice"></div>
     <h2>연습</h2><p>하나씩 천천히 내려와요.<br>맞는 키를 누를 때까지 기다려 줘요.<kbd>1</kbd></p>
@@ -201,14 +298,22 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
     <h2>노래</h2><p>노래를 골라 박자에 맞춰 쳐요.<br>잘 치면 노래가 완성돼요.<kbd>2</kbd></p>
    </button>
   </div>
-  <p class="nosound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>스피커가 없어도 괜찮아요. 글자가 떨어지는 줄이 박자마다 반짝여요.</p>
  </section>
 
  <!-- 연습 준비 -->
  <section class="screen" id="practice" hidden>
   <h2 class="h2">어느 줄까지 연습할까요?</h2>
   <div class="stages" id="pStages"></div>
-  <div class="go"><button class="start" id="pStart">시작<small>스페이스</small></button></div>
+  <div class="go"><button class="start" id="pStart"><span class="spk">스페이스</span> 키를 눌러서 시작</button></div>
+ </section>
+
+ <!-- 낱말 준비 -->
+ <section class="screen" id="words" hidden>
+  <div class="steps" id="wSteps"></div>
+  <h2 class="h2" id="wTitle"></h2>
+  <div class="wbody" id="wBody"></div>
+  <p class="whint" id="wHint"></p>
+  <div class="go" style="margin-top:3vh"><button class="start" id="wStart"></button></div>
  </section>
 
  <!-- 노래 고르기 -->
@@ -221,7 +326,7 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
     <h3 id="dTitle"></h3>
     <div class="opt"><div class="lab">어느 줄까지</div><div class="seg" id="dStage"></div></div>
     <div class="opt"><div class="lab">빠르기</div><div class="seg" id="dSpeed"></div></div>
-    <button class="start" id="sStart">시작<small>스페이스</small></button>
+    <button class="start" id="sStart"><span class="spk">스페이스</span> 키를 눌러서 시작</button>
    </div>
   </div>
  </section>
@@ -230,7 +335,10 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
  <section class="screen" id="play" style="width:100%" hidden>
   <div class="hud"><span class="nm" id="hName"></span><div class="prog"><i id="hProg"></i></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><span class="pts" id="hPts">0</span></div>
   <div class="field" id="field">
+   <div class="wbig" id="wbig"></div>
    <div class="lanes" id="lanes"></div>
+   <div class="wnext" id="wnext"></div>
+   <div class="wlist" id="wlist"></div>
    <div class="judge" id="judge"></div>
    <div class="combo" id="combo"></div>
    <div class="count" id="count"></div>
@@ -300,18 +408,22 @@ $('sky').innerHTML=Array.from({length:18},()=>`<i style="left:${Math.random()*10
  +Array.from({length:40},()=>`<b style="left:${Math.random()*100}%;top:${Math.random()*80}%"></b>`).join('');
 const dot=(ch,c,extra='')=>`<div class="dot" style="--c:${c};${extra}"><span class="ch">${ch}</span><span class="ck l"></span><span class="ck r"></span></div>`;
 $('artPractice').innerHTML=dot('ㄹ','var(--ix)','--n:66px;left:50%;margin-left:-33px;top:42px');
-$('artSong').innerHTML=[['ㅁ','var(--pk)',62,8],['ㅇ','var(--md)',130,44],['ㅓ','var(--ix)',198,76],['ㅣ','var(--rg)',266,24]].map(([c,col,x,y])=>dot(c,col,`--n:62px;left:${x-31}px;top:${y}px`)).join('');
+$('artPlace').innerHTML='<div class="row4"></div>'+[['ㅁ','var(--pk)',50,70],['ㄴ','var(--rg)',105,28],['ㅇ','var(--md)',160,84],['ㄹ','var(--ix)',215,48]].map(([c,col,x,y])=>dot(c,col,`--n:50px;left:${x-25}px;top:${y-25}px`)).join('');
+$('artWord').innerHTML=`<div class="wd">나비</div><svg class="ln" viewBox="0 0 266 150"><polyline points="56,38 128,72 200,106" fill="none" stroke="rgba(255,246,233,.5)" stroke-width="3"/></svg>`
+ +[['ㄴ','var(--rg)',56,38],['ㅏ','var(--md)',128,72],['ㅂ','var(--pk)',200,106]].map(([c,col,x,y])=>dot(c,col,`--n:52px;left:${x-26}px;top:${y-26}px`)).join('');
+$('artSong').innerHTML=[['ㅁ','var(--pk)',48,10],['ㅇ','var(--md)',104,46],['ㅓ','var(--ix)',160,78],['ㅣ','var(--rg)',216,26]].map(([c,col,x,y])=>dot(c,col,`--n:62px;left:${x-31}px;top:${y}px`)).join('');
 
 // ---------- 화면 이동 ----------
 let screen='home';
-function show(id){screen=id;['home','practice','songs','play'].forEach(s=>$(s).hidden=s!==id);
+function show(id){screen=id;['home','place','practice','songs','words','play'].forEach(s=>$(s).hidden=s!==id);
  const b=$('back');
  if(id==='home'){b.href='index.html';$('backTxt').textContent='마카롱 타자연습';}
- else{b.href='#';$('backTxt').textContent=id==='play'?'그만하기':'처음으로';}
- if(id==='practice')drawStages();if(id==='songs')drawSongs();}
+ else{b.href='#';$('backTxt').textContent=id==='play'?'그만하기':id==='practice'||id==='songs'?'자리연습':'처음으로';}
+ if(id==='practice')drawStages();if(id==='songs')drawSongs();if(id==='words')drawWordSetup();}
 $('back').addEventListener('click',e=>{if(screen==='home')return;e.preventDefault();goBack();});
-function goBack(){if(screen==='play'){stop();show(game.mode==='practice'?'practice':'songs');}else show('home');}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+const SETUP={practice:'practice',song:'songs',word:'words'};
+function goBack(){if(screen==='words'&&wstep>1){wGo(wstep-1);return;}if(screen==='play'){stop();if(game.mode==='word')wstep=3;show(SETUP[game.mode]);}else show(screen==='practice'||screen==='songs'?'place':'home');}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='words')wstep=1;show(b.dataset.go);});
 
 // ---------- 단계 ----------
 let stage=store.get('stage',0),songIdx=store.get('song',0),slow=store.get('slow',true);
@@ -319,7 +431,59 @@ function miniKb(rows){return `<span class="mini">${[0,1,2].map(r=>`<span class="
 function drawStages(){
  $('pStages').innerHTML=STG.map((s,i)=>`<button class="stg${i===stage?' on':''}" data-s="${i}"><span class="n">${s.n}</span>${miniKb(s.rows)}<span class="d">${s.d}</span></button>`).join('');
  $('pStages').querySelectorAll('.stg').forEach(b=>b.onclick=()=>{stage=+b.dataset.s;store.set('stage',stage);drawStages();});}
-$('pStart').onclick=()=>startPractice();
+$('pStart').onclick=()=>nudge($('pStart'));
+
+// ---------- 낱말 ----------
+// 단계마다 새 줄 글쇠가 들어간 낱말 (된소리·겹모음·손가락 자리 밖 글쇠는 빼요)
+const WORDS=[
+ ['나라','아이','머리','이마','나이','엄마','미나리','어머니','어린이','마리','너','언니','인어','라마','라임','나리','아리랑','말','날','일','안','만','남','만남','아니','미리','아마','이리','너머','맘'],
+ ['나비','기린','바다','다리','가방','개미','바지','거미','제비','가지','장미','벌레','바나나','별','개','배','김밥','비빔밥','자전거','지렁이','잠자리','개나리','진달래','기러기','바람','지갑','이야기','가게','강아지','병아리','감','밤','달','길','집','밥','비'],
+ ['기차','치마','파리','그림','크림','트럭','김치','칠판','그네','치즈','케이크','이름','침대','치킨','피자','파랑','카메라','파티','칼','책','편지','연필','아침','저녁','마트','탬버린','피리','체리','침팬지','트리']];
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function splitSyl(ch){const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return[ch];const r=[CHO[Math.floor(c/588)],JUNG[Math.floor(c%588/28)]];if(c%28)r.push(JONG[c%28]);return r;}
+const JAMO={};ROWS.forEach((r,ri)=>r.forEach(([code,ch],li)=>JAMO[ch]={code,li,ri}));
+const wordOk=(w,rows)=>[...w].every(s=>splitSyl(s).every(j=>JAMO[j]&&rows.includes(JAMO[j].ri)));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function pickWords(n=8){const rows=STG[stage].rows;
+ const fresh=shuffle(WORDS[stage].filter(w=>wordOk(w,rows))),old=shuffle(WORDS.slice(0,stage).flat().filter(w=>wordOk(w,rows)));
+ const out=[];while(out.length<n&&(fresh.length||old.length)){const useOld=stage>0&&old.length&&(out.length%3===2||!fresh.length);out.push((useOld?old:fresh).shift());}
+ const pool=[...WORDS.slice(0,stage+1).flat().filter(w=>wordOk(w,rows))];
+ while(out.length<n){const w=pool[Math.floor(Math.random()*pool.length)];if(w!==out.at(-1))out.push(w);}
+ return out;}
+let wspeed=store.get('wspeed','wait'),whard=store.get('whard',false),wlevel=store.get('wlevel',0),wstep=1;
+const EASY=[['wait','기다려요','맞게 칠 때까지<br>멈춰서 기다려요'],['slow','천천히','글자가 천천히<br>내려와요'],['normal','조금 빠르게','글자가 조금<br>빨리 내려와요']];
+const HARD=[[100,'처음 도전'],[150,'조금 빠르게'],[200,'빠르게'],[250,'아주 빠르게'],[300,'타자왕']];
+const MICON={
+ easy:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="rgba(0,0,0,.18)"/><text x="60" y="104" text-anchor="middle" font-family="POP" font-size="34" fill="rgba(255,246,233,.22)">나비</text><circle cx="60" cy="46" r="24" fill="#9BE3C0"/><ellipse cx="51" cy="37" rx="8" ry="5" fill="#fff" opacity=".7"/><text x="60" y="55" text-anchor="middle" font-family="Pretendard" font-weight="900" font-size="24" fill="#3A2763">ㄴ</text></svg>',
+ hard:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="rgba(0,0,0,.18)"/><polyline points="34,26 62,48 88,70" fill="none" stroke="rgba(255,246,233,.6)" stroke-width="4"/><path d="M16 84h88" stroke="rgba(255,246,233,.45)" stroke-width="3"/><circle cx="34" cy="26" r="13" fill="#FFAFCB"/><circle cx="62" cy="48" r="13" fill="#FFE08A"/><circle cx="88" cy="70" r="13" fill="#8EC5FF"/><path d="M14 44h12M12 54h14M16 64h10" stroke="#FFAFCB" stroke-width="4" stroke-linecap="round"/><text x="60" y="106" text-anchor="middle" font-family="POP" font-size="18" fill="rgba(255,246,233,.7)">나비</text></svg>'};
+const meter=(k,n,c)=>`<span class="meter" style="--c:${c}">${Array.from({length:n},(_,i)=>`<i class="${i<=k?'f':''}" style="height:${8+i*(22/(n-1))}px"></i>`).join('')}</span>`;
+function nudge(b){const k=b.querySelector('.spk');if(!k)return;k.classList.remove('nudge');void k.offsetWidth;k.classList.add('nudge');}
+function wGo(n){wstep=n;drawWordSetup();}
+function drawWordSetup(){
+ const names=['줄 고르기','모드 고르기','빠르기 고르기'];
+ $('wSteps').innerHTML=names.map((t,i)=>`<span class="${i+1===wstep?'on':i+1<wstep?'ok':''}"><i>${i+1}</i>${t}</span>`).join('<b></b>');
+ const B=$('wBody'),st=$('wStart');
+ if(screen==='words')$('backTxt').textContent=wstep>1?'뒤로':'처음으로';
+ if(wstep===1){
+  $('wTitle').textContent='어느 줄까지 낱말을 칠까요?';$('wHint').textContent='카드를 누르면 다음으로 넘어가요';
+  B.className='wbody stages';B.innerHTML=STG.map((s,i)=>`<button class="stg${i===stage?' on':''}" data-s="${i}"><span class="n">${s.n}</span>${miniKb(s.rows)}<span class="d">${s.d}</span></button>`).join('');
+  B.querySelectorAll('.stg').forEach(b=>b.onclick=()=>{stage=+b.dataset.s;store.set('stage',stage);wGo(2);});
+  st.className='start next';st.innerHTML='다음<small>스페이스</small>';st.onclick=()=>wGo(2);}
+ else if(wstep===2){
+  $('wTitle').textContent='어떻게 칠까요?';$('wHint').textContent='카드를 누르면 다음으로 넘어가요';
+  B.className='wbody';B.innerHTML=[[false,'easy','var(--rg)','쉬운 모드','글자가 천천히 내려와요.<br>큰 낱말을 보며 쳐요.'],[true,'hard','var(--ix)','어려운 모드','글자가 쉬지 않고 내려와요.<br>낱말은 아래에 나와요.']]
+   .map(([v,ic,c,t,d])=>`<button class="bigm${v===whard?' on':''}" data-v="${v}" style="--c:${c}">${MICON[ic]}<b>${t}</b><small>${d}</small></button>`).join('');
+  B.querySelectorAll('.bigm').forEach(b=>b.onclick=()=>{whard=b.dataset.v==='true';store.set('whard',whard);wGo(3);});
+  st.className='start next';st.innerHTML='다음<small>스페이스</small>';st.onclick=()=>wGo(3);}
+ else{
+  $('wTitle').textContent=whard?'얼마나 빠르게 칠까요?':'얼마나 천천히 칠까요?';
+  $('wHint').textContent=whard?'숫자는 1분에 치는 글자 수(타수)예요. 내 타수에 맞는 카드를 골라요.':'처음이면 기다려요부터 해 봐요';
+  B.className='wbody';
+  if(whard){B.innerHTML=HARD.map(([t,d],i)=>`<button class="spd${i===wlevel?' on':''}" data-i="${i}" style="--c:var(--ix)">${meter(i,5,'var(--ix)')}<span class="t">${t}타</span><span class="s">${d}</span></button>`).join('');
+   B.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{wlevel=+b.dataset.i;store.set('wlevel',wlevel);drawWordSetup();});}
+  else{B.innerHTML=EASY.map(([v,t,d],i)=>`<button class="spd${v===wspeed?' on':''}" data-v="${v}" style="--c:var(--rg);width:220px">${meter(i,3,'var(--rg)')}<span class="t">${t}</span><span class="s">${d}</span></button>`).join('');
+   B.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{wspeed=b.dataset.v;store.set('wspeed',wspeed);drawWordSetup();});}
+  st.className='start';st.innerHTML='<span class="spk">스페이스</span> 키를 눌러서 시작';st.onclick=()=>nudge(st);}}
 
 // ---------- 노래 고르기 ----------
 function best(id,s){return store.get(`best.${id}.${s}`,0)}
@@ -334,7 +498,7 @@ function drawSongs(){
  $('dStage').querySelectorAll('button').forEach(b=>b.onclick=()=>{stage=+b.dataset.s;store.set('stage',stage);drawSongs();});
  $('dSpeed').innerHTML=[[true,'천천히'],[false,'보통']].map(([v,t])=>`<button class="${v===slow?'on':''}" data-v="${v}">${t}</button>`).join('');
  $('dSpeed').querySelectorAll('button').forEach(b=>b.onclick=()=>{slow=b.dataset.v==='true';store.set('slow',slow);drawSongs();});}
-$('sStart').onclick=()=>startSong();
+$('sStart').onclick=()=>nudge($('sStart'));
 
 // ---------- 악보 ----------
 const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -354,7 +518,7 @@ function practiceChart(){const rows=STG[stage].rows,out=[];
  return out;}
 
 // ---------- 놀이판 ----------
-$('lanes').innerHTML=FC.map((c,i)=>`<div class="lane" id="ln${i}" style="--c:${c}"><div class="catch"></div></div>`).join('');
+$('lanes').innerHTML='<svg class="chainSvg" id="chainSvg"></svg>'+FC.map((c,i)=>`<div class="lane" id="ln${i}" style="--c:${c}"><div class="catch"></div></div>`).join('');
 // 진짜 키보드: [코드, 위 글자, 아래 글자, 너비(칸), 종류]
 const KBD=[
  [['Backquote','~','`'],['Digit1','!','1'],['Digit2','@','2'],['Digit3','#','3'],['Digit4','$','4'],['Digit5','%','5'],['Digit6','^','6'],['Digit7','&amp;','7'],['Digit8','*','8'],['Digit9','(','9'],['Digit0',')','0'],['Minus','_','-'],['Equal','+','='],['Backspace','','←',2,'sp']].map(k=>(k[4]=k[4]||'nr',k)),
@@ -379,7 +543,7 @@ function prepare(name){
  Object.entries(KEY).forEach(([c,k])=>$('k_'+c).classList.toggle('off',!STG[stage].rows.includes(k.ri)));
  Object.assign(game,{score:0,combo:0,maxc:0,hit:0,miss:0,lastMiss:0,perfect:0,lastBeat:-1,cur:null});
  $('hName').textContent=name;$('hPts').textContent='0';$('hProg').style.width='0';$('combo').textContent='';$('count').textContent='';
- $('result').hidden=true;show('play');layout();ctx();}
+ $('result').hidden=true;$('field').classList.toggle('word',game.mode==='word');$('field').classList.remove('hard');$('chainSvg').innerHTML='';show('play');layout();ctx();}
 function makeNote(n){const [code,ch]=ROWS[n.ri][n.li];const d=document.createElement('div');d.innerHTML=dot(ch,FC[n.li]);
  const el=d.firstChild;el.style.visibility='hidden';$('ln'+n.li).appendChild(el);return Object.assign(n,{code,el,done:false});}
 function clearMarks(){document.querySelectorAll('.lane.cur').forEach(l=>l.classList.remove('cur'));document.querySelectorAll('.key.soon').forEach(k=>k.classList.remove('soon'));}
@@ -396,9 +560,62 @@ function startSong(){
  game.win=slow?.42:.32;game.perf=slow?.18:.13;game.hit0=Math.max(4*game.spb,game.fallT+.3);
  game.notes=songChart(s).map(n=>makeNote(Object.assign(n,{t:game.hit0+n.beat*game.spb})));
  game.t0=performance.now()/1000;game.on=true;requestAnimationFrame(loop);}
+function startWord(){
+ game.mode='word';game.hard=whard;prepare((whard?HARD[wlevel][0]+'타 · ':'낱말 · ')+STG[stage].n);$('field').classList.toggle('hard',whard);
+ const ws=pickWords(whard?12+wlevel*3:8);game.words=ws.map(w=>({w,syl:[...w].map(splitSyl),miss:0,done:false}));
+ const notes=[];let beat=0;const hSpb=whard?60/HARD[wlevel][0]:0,rest=whard?Math.max(2,Math.round(1.3/hSpb)):2;
+ game.words.forEach((W,wi)=>{let ji=0;W.syl.forEach((js,si)=>js.forEach(j=>{const J=JAMO[j];notes.push({li:J.li,ri:J.ri,wi,si,ji:ji++,beat,hz:PENTA[J.li]*OCT[J.ri]});beat+=1;}));beat+=rest;});
+ game.wi=0;game.wait=!whard&&wspeed==='wait';
+ $('dots').style.visibility=game.wait?'hidden':'visible';
+ $('tip').textContent=whard?'줄에 닿을 때 빠르게 쳐요 · 아래 낱말을 보며 이어서 쳐요':game.wait?'이어진 동그라미를 차례대로 쳐서 낱말을 만들어요 · 기다려 줘요':'동그라미가 맨 아래에 닿을 때 눌러요 · 이어진 글자가 한 낱말이에요';
+ if(game.wait){game.notes=notes.map(makeNote);game.y=-80;game.last=0;}
+ else{const slowW=wspeed==='slow';if(whard){const tpm=HARD[wlevel][0];game.spb=60/tpm;game.fallT=Math.min(2,Math.max(1,game.spb*4.5));game.win=Math.min(.28,Math.max(.12,game.spb*.8));game.perf=game.win*.45;}else{game.spb=slowW?.95:.72;game.fallT=slowW?3.2:2.6;game.win=slowW?.42:.32;game.perf=slowW?.18:.13;}
+  game.hit0=Math.max(4*game.spb,game.fallT+.3);game.notes=notes.map(n=>makeNote(Object.assign(n,{t:game.hit0+n.beat*game.spb})));
+  game.t0=performance.now()/1000;}
+ drawWord();game.on=true;requestAnimationFrame(loop);}
+// 가운데 큰 낱말 + 자모 칩 + 다음 낱말
+function drawWord(){
+ const W=game.words[game.wi];if(!W){$('wbig').innerHTML='';$('wnext').innerHTML='';$('wlist').innerHTML='';return;}
+ const ns=game.notes.filter(n=>n.wi===game.wi),nextJ=ns.find(n=>!n.done);
+ $('wbig').className='wbig';
+ $('wbig').innerHTML=W.syl.map((js,si)=>{const mine=ns.filter(n=>n.si===si),done=mine.every(n=>n.done);
+  return `<span class="syl${done?' done':''}"><b>${W.w[si]}</b><span class="chips">${mine.map(n=>`<i class="${n.done?(n.ok===false?'miss':'lit'):n===nextJ?'next':''}" style="--c:${FC[n.li]}">${ROWS[n.ri][n.li][1]}</i>`).join('')}</span></span>`;}).join('');
+ if(game.hard){const all=ns;
+  $('wlist').innerHTML=`<div class="now">${W.syl.map((js,si)=>{const mine=ns.filter(n=>n.si===si),done=mine.every(n=>n.done),on=!done&&mine.includes(nextJ);
+   return `<div class="s${done?' done':''}${on?' on':''}"><b>${W.w[si]}</b><span class="chips">${mine.map(n=>`<i class="${n.done?(n.ok===false?'miss':'lit'):n===nextJ?'next':''}" style="--c:${FC[n.li]}">${ROWS[n.ri][n.li][1]}</i>`).join('')}</span></div>`;}).join('')}</div>`
+   +game.words.slice(game.wi+1,game.wi+3).map(w=>`<span>${w.w}</span>`).join('');}
+ $('wnext').innerHTML=game.words.length>game.wi+1?'<small>다음 낱말</small>'+game.words.slice(game.wi+1,game.wi+4).map(w=>`<span>${w.w}</span>`).join(''):'';}
+// 한 글자를 처리한 뒤: 낱말이 끝났는지 봐요
+function wordStep(n,ok){
+ n.ok=ok;const W=game.words[n.wi];if(!ok)W.miss++;
+ if(game.notes.filter(m=>m.wi===n.wi).every(m=>m.done)){W.done=true;
+  drawWord();if(!W.miss){$('wbig').classList.add('win');$('wlist').querySelector('.now')?.classList.add('win');[0,1,2].forEach(i=>setTimeout(()=>tone(PENTA[3+i*2]||784,.18),i*90));
+   const j=$('judge');j.textContent=W.w+' 완성!';j.style.color='#FFE08A';j.classList.remove('show');void j.offsetWidth;j.classList.add('show');clearTimeout(j._t);j._t=setTimeout(()=>j.classList.remove('show'),500);}
+  setTimeout(()=>{if(game.mode==='word'&&game.wi===n.wi){game.wi++;drawWord();}},game.wait?350:Math.min(600,game.spb*1000));}
+ else drawWord();}
+// 같은 낱말 글자끼리 선으로 이어요
+function drawChain(){
+ const lanes=[...document.querySelectorAll('.lane')],{nh}=geo(),cx=li=>lanes[li].offsetLeft+lanes[li].offsetWidth/2;
+ const by={};game.notes.forEach(n=>{if(n.done||n.y==null||n.el.style.visibility==='hidden')return;(by[n.wi]=by[n.wi]||[]).push(n);});
+ $('chainSvg').innerHTML=Object.entries(by).map(([wi,ns])=>ns.length<2?'':`<polyline points="${ns.map(n=>`${cx(n.li)},${n.y+nh/2}`).join(' ')}" fill="none" stroke="rgba(255,246,233,${+wi===game.wi?.45:.2})" stroke-width="${+wi===game.wi?4:3}" stroke-linejoin="round" stroke-linecap="round" ${+wi===game.wi?'':'stroke-dasharray="6 8"'}/>`).join('');}
+function stepWordWait(){
+ const now=performance.now()/1000,dt=Math.min(.05,now-(game.last||now));game.last=now;
+ const cur=game.notes.find(n=>!n.done);if(!cur){finish();return;}
+ clearMarks();$('ln'+cur.li).classList.add('cur');$('k_'+cur.code).classList.add('soon');
+ const {nh,target}=geo(),gap=nh*1.25;
+ if(cur!==game.cur){game.cur=cur;game.y=Math.max(game.y-gap,-nh);}
+ game.y=Math.min(target,game.y+dt*320);
+ // 지금 낱말 남은 글자 + 다음 낱말을 위로 이어 붙여요
+ let y=game.y,prevW=cur.wi;
+ for(const n of game.notes){if(n.done)continue;
+  if(n.wi!==prevW){y-=gap*.6;prevW=n.wi;}
+  if(n.wi>cur.wi+1||y<-nh*1.2){n.el.style.visibility='hidden';n.y=null;}
+  else{n.el.style.visibility='visible';n.el.style.opacity=n.wi===cur.wi?1:.5;n.el.style.transform=`translateY(${y}px)`;n.y=y;}
+  y-=gap;}
+ drawChain();$('hProg').style.width=(game.hit/game.notes.length*100)+'%';}
 function stop(){game.on=false;clearMarks();}
 
-function loop(){if(!game.on)return;game.mode==='practice'?stepPractice():stepSong();if(game.on)requestAnimationFrame(loop);}
+function loop(){if(!game.on)return;game.mode==='practice'?stepPractice():game.mode==='word'&&game.wait?stepWordWait():stepSong();if(game.on)requestAnimationFrame(loop);}
 
 function stepPractice(){
  const now=performance.now()/1000,dt=Math.min(.05,now-(game.last||now));game.last=now;
@@ -422,14 +639,15 @@ function stepSong(){
   const cd=startBeat-b;const c=$('count');
   if(cd>=1&&cd<=3){c.textContent=cd;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');tick(cd===3);}
   else if(cd===0){c.textContent='';}
-  else tick(k===0);}
+  else if(spb>=.3||k===0)tick(k===0);}
  clearMarks();
  for(const n of game.notes){if(n.done)continue;
   const left=n.t-t;
   if(left>game.fallT+.3){n.el.style.visibility='hidden';continue;}
-  n.el.style.visibility='visible';n.el.style.transform=`translateY(${target-(left/game.fallT)*(target+nh)}px)`;
+  n.y=target-(left/game.fallT)*(target+nh);n.el.style.visibility='visible';n.el.style.transform=`translateY(${n.y}px)`;
   if(left<spb*.9&&left>-game.win)$('k_'+n.code).classList.add('soon');
-  if(left<-game.win){n.done=true;n.el.remove();game.miss++;judge(0);}}
+  if(left<-game.win){n.done=true;n.el.remove();game.miss++;judge(0);if(game.mode==='word')wordStep(n,false);}}
+ if(game.mode==='word')drawChain();
  const done=game.notes.filter(n=>n.done).length;$('hProg').style.width=(done/game.notes.length*100)+'%';
  if(done===game.notes.length)finish();}
 
@@ -451,30 +669,36 @@ function press(code){
  const k=$('k_'+code);k.classList.add('down');setTimeout(()=>k.classList.remove('down'),110);
  const ln=$('ln'+K.li);ln.classList.add('flash');setTimeout(()=>ln.classList.remove('flash'),110);
  if(!game.on||screen!=='play'){tone(PENTA[K.li]*OCT[K.ri],.2);return;}
- if(game.mode==='practice'){
+ if(game.mode==='practice'||(game.mode==='word'&&game.wait)){
   const cur=game.notes.find(n=>!n.done);if(!cur)return;
   tone(PENTA[K.li]*OCT[K.ri]);
-  if(code===cur.code){cur.done=true;cur.el.remove();judge(game.miss===game.lastMiss?1:2,K.li);game.lastMiss=game.miss;}
+  if(code===cur.code){cur.done=true;cur.el.remove();const clean=game.miss===game.lastMiss;game.lastMiss=game.miss;
+   if(game.mode==='word'){game.combo++;game.maxc=Math.max(game.maxc,game.combo);game.hit++;game.score+=100;burst(K.li);$('hPts').textContent=game.score;wordStep(cur,true);}
+   else judge(clean?1:2,K.li);}
   else{game.miss++;game.combo=0;$('combo').textContent='';const h=$('k_'+cur.code);h.classList.remove('hint');void h.offsetWidth;h.classList.add('hint');}
   return;}
  const t=performance.now()/1000-game.t0;
  const n=game.notes.find(n=>!n.done&&n.code===code&&Math.abs(n.t-t)<game.win);
  if(!n){tick(false);return;}
- n.done=true;n.el.remove();tone(n.hz);judge(Math.abs(n.t-t)<game.perf?1:2,K.li);}
+ n.done=true;n.el.remove();tone(n.hz);judge(Math.abs(n.t-t)<game.perf?1:2,K.li);if(game.mode==='word')wordStep(n,true);}
 
 function finish(){
  if(!game.on)return;game.on=false;clearMarks();
  const total=game.notes.length;let st,title,line;
  if(game.mode==='practice'){st=game.miss<=2?3:game.miss<=6?2:1;title='다 했어요!';line=`${total}개를 모두 찾았어요 · 틀린 횟수 ${game.miss}번`;}
+ else if(game.mode==='word'){const ok=game.words.filter(w=>!w.miss).length,nw=game.words.length;
+  if(game.wait){st=game.miss<=2?3:game.miss<=6?2:1;title=`낱말 ${nw}개 완성!`;line=`틀린 횟수 ${game.miss}번 · ${game.words.map(w=>w.w).join(' ')}`;}
+  else{st=ok>=nw-1?3:ok>=nw/2?2:game.hit>0?1:0;title=`${ok}개 완성!`;line=`낱말 ${nw}개 중에 ${ok}개를 한 번에 쳤어요 · ${game.score}점`;}
+  $('wbig').innerHTML='';$('wnext').innerHTML='';$('wlist').innerHTML='';$('chainSvg').innerHTML='';}
  else{const acc=(game.perfect+(game.hit-game.perfect)*.7)/total;st=acc>=.85?3:acc>=.6?2:game.hit>0?1:0;title=game.score+'점';
   line=`${total}개 중에 ${game.hit}개 성공 · 최고 ${game.maxc} 콤보`;
   const key=`best.${game.song.id}.${stage}`;if(st>store.get(key,0))store.set(key,st);}
  $('rCard').innerHTML=`<div class="stars">${[0,1,2].map(i=>STAR(i<st)).join('')}</div><h2>${title}</h2><p>${line}</p>
-  <div class="btns"><button id="rBack">${game.mode==='practice'?'단계 고르기':'다른 노래'}</button><button class="main" id="rAgain">다시 하기 · 스페이스</button></div>`;
+  <div class="btns"><button id="rBack">${game.mode==='song'?'다른 노래':'단계 고르기'}</button><button class="main" id="rAgain"><span class="spk">스페이스</span> 다시 하기</button></div>`;
  setTimeout(()=>{$('result').hidden=false;
   $('rCard').querySelectorAll('.stars svg.on').forEach((s,i)=>s.style.animationDelay=(i*.15)+'s');
-  $('rAgain').onclick=again;$('rBack').onclick=()=>show(game.mode==='practice'?'practice':'songs');},400);}
-function again(){game.mode==='practice'?startPractice():startSong();}
+  $('rAgain').onclick=()=>nudge($('rAgain'));$('rBack').onclick=()=>{if(game.mode==='word')wstep=3;show(SETUP[game.mode]);};},400);}
+function again(){game.mode==='practice'?startPractice():game.mode==='word'?startWord():startSong();}
 
 // ---------- 키보드 ----------
 addEventListener('keydown',e=>{
@@ -482,11 +706,14 @@ addEventListener('keydown',e=>{
   if(el&&!KEY[e.code]){el.classList.add('down');setTimeout(()=>el.classList.remove('down'),120);}}
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.code==='Space'){e.preventDefault();if(e.repeat)return;
-  if(screen==='practice')startPractice();else if(screen==='songs')startSong();
+  if(screen==='practice')startPractice();else if(screen==='songs')startSong();else if(screen==='words'){if(wstep===3)startWord();else wGo(wstep+1);}
   else if(screen==='play'&&!game.on&&!$('result').hidden)again();return;}
  if(e.code==='Escape'){if(screen!=='home')goBack();return;}
- if(screen==='home'&&(e.code==='Digit1'||e.code==='Numpad1')){show('practice');return;}
- if(screen==='home'&&(e.code==='Digit2'||e.code==='Numpad2')){show('songs');return;}
+ const d1=e.code==='Digit1'||e.code==='Numpad1',d2=e.code==='Digit2'||e.code==='Numpad2';
+ if(screen==='home'&&d1){show('place');return;}
+ if(screen==='home'&&d2){wstep=1;show('words');return;}
+ if(screen==='place'&&d1){show('practice');return;}
+ if(screen==='place'&&d2){show('songs');return;}
  if(KEY[e.code]){e.preventDefault();if(!e.repeat)press(e.code);}});
 
 drawSound();show('home');
