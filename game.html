@@ -264,7 +264,7 @@ main{position:relative;z-index:1;height:calc(100% - 64px);display:flex;justify-c
 <body>
 <div class="sky" id="sky"></div>
 <header class="bar">
- <a class="back" id="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backTxt">마카롱 타자연습</span></a>
+ <a class="back" id="back" href="games.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="backTxt">타자게임</span></a>
  <button class="sound" id="sound"></button>
 </header>
 <main>
@@ -417,7 +417,7 @@ $('artSong').innerHTML=[['ㅁ','var(--pk)',48,10],['ㅇ','var(--md)',104,46],['�
 let screen='home';
 function show(id){screen=id;['home','place','practice','songs','words','play'].forEach(s=>$(s).hidden=s!==id);
  const b=$('back');
- if(id==='home'){b.href='index.html';$('backTxt').textContent='마카롱 타자연습';}
+ if(id==='home'){b.href='games.html';$('backTxt').textContent='타자게임';}
  else{b.href='#';$('backTxt').textContent=id==='play'?'그만하기':id==='practice'||id==='songs'?'자리연습':'처음으로';}
  if(id==='practice')drawStages();if(id==='songs')drawSongs();if(id==='words')drawWordSetup();}
 $('back').addEventListener('click',e=>{if(screen==='home')return;e.preventDefault();goBack();});
